@@ -5,6 +5,54 @@ Notable changes to Open Slate, newest first. Versions follow
 GitHub release, the website and the store listing's "What's new" all read from,
 so it is written for the people who use the extension rather than for the diff.
 
+## [2.0.0]
+
+### Added
+
+- A new dashboard layout. A sidebar puts Home, Sites, Stats and AI limits one click away
+  (or Cmd/Ctrl 1 to 4), with Add, Arrange and Customise at its foot. Home opens on the
+  time, the date and a greeting, then search and your widgets. Your first sites sit in a
+  dock along the bottom of every view, and grow as the pointer passes over them. The old
+  single page is still there: Settings, Layout, Classic.
+- Stats: how long you spend on each site today, this week and this month, how this week
+  compares with the last, your busiest sites, and twelve weeks of days at a glance. Off
+  until you turn it on in the Stats view. Only the site's name and the time are kept, on
+  your device, for 90 days.
+- A Screen time widget: today's time online and the sites it went to, which opens Stats.
+- A fresh install sets itself up from the sites you visit most: they become your tiles and
+  dock, and they choose the widgets - your Claude or ChatGPT limits if you use them, a focus
+  timer if you build things, plus screen time, tasks and notes. The welcome card says what
+  it chose and why.
+- An AI limits view with both providers at full size.
+
+### Changed
+
+- The widget gallery is in sections - At a glance, Get things done, From your browser and
+  Extras - with the AI limits and screen time at the top instead of below the fold. Widgets
+  already on your page say so, and Spotify says it needs setting up before you add it.
+- Right-click a site in the dock to open it in a new tab, edit it or remove it, without going
+  to Sites first.
+- "Find anything" in the sidebar opens the command palette, which was only on Cmd/Ctrl K.
+- Every group in Customise starts open, so no setting is more than three clicks away.
+- Most visited is no longer offered in the dashboard, where the dock and Sites already show
+  your most visited sites. One already on your page keeps working, and the classic layout
+  still offers it.
+- The Add, Arrange and Customise buttons in the corner of the classic page show their
+  names above them on hover instead of widening, so the button under the pointer no longer
+  moves as you reach for it.
+- The Claude and ChatGPT usage widgets refresh themselves: when you open a new tab and the
+  reading is more than two minutes old, and every five minutes while the page is on screen.
+  They read your usage without opening a tab on the provider where they can; only the refresh
+  button ever opens one.
+
+- Sync across devices is on by default, including for existing installs, so a reset or new
+  computer signed in to the same Chrome profile gets its tiles, widgets, notes and settings
+  back. Wallpapers you uploaded still stay on the device they came from. Turn it off under
+  Settings, Backup.
+- A fresh install that finds a slate in Chrome sync offers to restore it on the welcome card,
+  and sends nothing until you have restored it or chosen to keep the new one, so a reinstall
+  can no longer overwrite the copy it was meant to bring back.
+
 ## [1.4.0]
 
 ### Added
