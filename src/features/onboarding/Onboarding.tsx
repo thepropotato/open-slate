@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { SyncRestore } from '@/features/sync/SyncRestore'
+import { localStore } from '@/core/platform/browser'
+import { applyPlan, planSetup } from './smartSetup'
 import { Icon } from '@/core/icons'
 import { Button } from '@/core/ui'
 import { triggerAdd } from '@/core/events'
@@ -75,6 +77,9 @@ export function Onboarding({ signals }: { signals: Signals }) {
   return null
 }
 
+// The plan's reasons, once applied: a reopened welcome shows them without setting up again.
+const SETUP_KEY = 'setup:reasons'
+
 function Welcome() {
   const onboarding = useOnboarding()!
   const { update } = useSettingsActions()
@@ -82,6 +87,27 @@ function Welcome() {
   const [url, setUrl] = useSetting<string>('background.image.url')
   const [, setBlob] = useSetting<string>('background.image.blobId')
   const seed = onboarding.state?.seed !== false
+  const [reasons, setReasons] = useState<string[]>([])
+
+  // Set up once, as the card opens, so the page behind it is already the person's own.
+  useEffect(() => {
+    let alive = true
+    void (async () => {
+      const done = await localStore.get<string[]>(SETUP_KEY)
+      if (done) {
+        if (alive) setReasons(done)
+        return
+      }
+      const plan = await planSetup()
+      if (!alive) return
+      update((current) => applyPlan(current, plan))
+      await localStore.set(SETUP_KEY, plan.reasons)
+      setReasons(plan.reasons)
+    })()
+    return () => {
+      alive = false
+    }
+  }, [update])
 
   const choose = (id: string) => {
     setBlob('')
@@ -102,7 +128,16 @@ function Welcome() {
       <div className="ob-card ob-card--welcome">
         <SyncRestore inline onRestored={() => onboarding.finish()} />
         <h2 className="ob-title">Welcome to Open Slate</h2>
-        <p className="ob-body">A new tab you arrange yourself. Pick a starting look; you can change everything later.</p>
+        <p className="ob-body">Your new tab, set up from the way you browse. Pick a look; everything else can change later.</p>
+        {reasons.length ? (
+          <ul className="ob-reasons">
+            {reasons.map((reason) => (
+              <li key={reason}>
+                <Icon name="check" /> {reason}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className="ob-label">Look</div>
         <div className="ob-looks">
           {LOOKS.map((look) => (

@@ -18,5 +18,6 @@ import './crypto/CryptoWidget'
 import './llm/ClaudeUsageWidget'
 import './llm/ChatGPTUsageWidget'
 import './spotify/SpotifyWidget'
+import './screentime/ScreenTimeWidget'
 
 export { WidgetCanvas } from './WidgetCanvas'

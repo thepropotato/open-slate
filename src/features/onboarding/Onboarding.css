@@ -346,3 +346,16 @@
     transition: none;
   }
 }
+
+.ob-reasons {
+  display: grid;
+  gap: 6px;
+  margin: var(--space-sm) 0 var(--space);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.ob-reasons .icon {
+  margin-right: 6px;
+  color: var(--accent);
+}

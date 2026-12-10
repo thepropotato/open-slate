@@ -34,7 +34,7 @@ so the grid stays coherent even for sites nobody has a logo for. Drag to
 reorder, drop onto a folder to file it away, split tiles across named pages, or
 open by position with Alt+1 to Alt+9.
 
-SEVENTEEN WIDGETS, AND NONE OF THEM OVERLAP
+NINETEEN WIDGETS, AND NONE OF THEM OVERLAP
 A grid of square cells with five standard sizes that widgets snap to, the way
 phone widgets do. Growing or dropping one moves whatever was in the way - at
 every window size, not just the one you are looking at.
@@ -43,7 +43,7 @@ Clock (ten faces), weather, calendar, notes, greeting, tasks (priorities, due
 dates and filters, all typed rather than clicked), timer (pomodoro, countdown,
 stopwatch), RSS feeds, crypto prices, Claude and ChatGPT usage, Spotify,
 recently closed tabs, most visited, open tabs with a duplicate finder,
-bookmarks, history and downloads.
+bookmarks, history, downloads and screen time.
 
 YOUR AI LIMITS, WITHOUT OPENING A TAB TO CHECK
 The Claude and ChatGPT widgets show what those services already show you - what

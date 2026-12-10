@@ -22,10 +22,16 @@ const makeTile = (url: string, title: string): TileModel =>
   Tile.parse({ id: uid('tile'), url, title })
 
 export async function seedTilesFromBrowser(): Promise<TileModel[]> {
-  const sites = await readTopSites()
+  return (await seedWithSource()).tiles
+}
+
+/** As above, also saying how many of the tiles are the browser's own sites rather than the fallback. */
+export async function seedWithSource(): Promise<{ tiles: TileModel[]; fromBrowser: number }> {
+  const sites = (await readTopSites()).slice(0, MAX_SEEDED)
   const seen = new Set(sites.map(([url]) => normalise(url)))
   const topUp = FALLBACK.filter(([url]) => !seen.has(normalise(url)))
-  return [...sites, ...topUp].slice(0, MAX_SEEDED).map(([url, title]) => makeTile(url, title))
+  const tiles = [...sites, ...topUp].slice(0, MAX_SEEDED).map(([url, title]) => makeTile(url, title))
+  return { tiles, fromBrowser: sites.length }
 }
 
 async function readTopSites(): Promise<Array<[string, string]>> {

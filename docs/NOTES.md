@@ -78,7 +78,23 @@ cross-window jump carry it, and grouping added a permission for little gain.
   caps items at 8KB and the area at 100KB, so each section is chunked across keys,
   device-local media references are stripped, and sync bookkeeping is kept in
   `local` so it can never cause a write loop. The `sync` section itself is not
-  synced, so each device opts in for itself.
+  synced, so turning it off on one device leaves the others syncing. Sync is on by
+  default, which makes the first push dangerous: a fresh install would push its
+  defaults over the slate it was meant to restore. So a device pushes only once
+  adopted - after restoring the synced copy, choosing to keep its own, or finding
+  the synced area empty, which a fresh install trusts only two minutes after
+  installing, since Chrome downloads a profile's extension data late. A push writes
+  before removing stale keys, so the synced copy is never empty in between.
+- Stats are kept per day as `stats:day:YYYY-MM-DD` in `local`, host to seconds and
+  visits. The tracker's listeners are registered synchronously at the top of the
+  service worker, because a stopped worker is woken only for listeners added in its
+  first turn; each checks the switch and permissions before recording. The open
+  segment lives in `chrome.storage.session` and a one-minute alarm banks it, and no
+  segment counts for more than fifteen minutes, so a sleep the idle detector misses
+  is not counted as browsing.
+- Fresh installs are set up from `topSites`: those sites become the tiles, and their
+  hosts pick widgets (see `src/features/onboarding/smartSetup.ts`). It runs once, as
+  the welcome card opens, and records its reasons so the card can say why.
 - The feeds widget needs `https://*/*` in `optional_host_permissions`, because
   Chrome only grants a runtime origin request that matches a declared pattern.
   Nothing is granted at install - verified - and each feed asks for its own origin
