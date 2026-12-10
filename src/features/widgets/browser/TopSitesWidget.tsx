@@ -80,6 +80,9 @@ registerWidget<TopSitesConfig>({
   name: 'Most visited',
   description: "The browser's own top sites, kept up to date for you.",
   icon: 'star',
+  category: 'browser',
+  // The dock and the Sites view are the dashboard's most-visited list.
+  redundantIn: ['dashboard'],
   configSchema: TopSitesConfig,
   sizes: ['medium', 'large', 'wide', 'xlarge'],
   defaultSize: 'medium',

@@ -126,6 +126,7 @@ registerWidget<ClockConfig>({
   name: 'Clock',
   description: 'The time, in one of ten faces: digital, analog, flip, text and more.',
   icon: 'clock',
+  category: 'extras',
   configSchema: ClockConfig,
   sizes: ['small', 'medium', 'large', 'wide'],
   defaultSize: 'medium',

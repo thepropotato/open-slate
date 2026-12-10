@@ -232,6 +232,7 @@ registerWidget<TimerConfig>({
   name: 'Timer',
   description: 'Pomodoro, a plain countdown, or a stopwatch. Keeps running between tabs.',
   icon: 'timer',
+  category: 'work',
   configSchema: TimerConfig,
   sizes: ['small', 'medium', 'large'],
   defaultSize: 'medium',

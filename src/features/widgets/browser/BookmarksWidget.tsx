@@ -116,6 +116,7 @@ registerWidget<BookmarksConfig>({
   name: 'Bookmarks',
   description: 'Browse a bookmarks folder without opening the manager.',
   icon: 'bookmark',
+  category: 'browser',
   configSchema: BookmarksConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',

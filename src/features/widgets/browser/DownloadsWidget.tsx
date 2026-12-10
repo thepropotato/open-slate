@@ -104,6 +104,7 @@ registerWidget<DownloadsConfig>({
   name: 'Downloads',
   description: 'The files you just saved, with progress on anything still running.',
   icon: 'download',
+  category: 'browser',
   configSchema: DownloadsConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'medium',

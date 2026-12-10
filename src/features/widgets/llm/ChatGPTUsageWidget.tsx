@@ -16,8 +16,9 @@ function ChatGPTUsageWidget({ sizeName }: WidgetProps<ChatGPTUsageConfig>) {
 registerWidget<ChatGPTUsageConfig>({
   type: 'chatgpt-usage',
   name: 'ChatGPT Usage',
-  description: 'Your ChatGPT rate limits, read on demand from your signed-in session.',
+  description: 'Your ChatGPT rate limits, from the account you are signed in to. Refreshes itself.',
   icon: 'stocks',
+  category: 'glance',
   configSchema: ChatGPTUsageConfig,
   sizes: ['small', 'medium', 'large'],
   defaultSize: 'medium',

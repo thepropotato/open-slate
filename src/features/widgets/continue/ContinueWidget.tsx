@@ -117,6 +117,7 @@ registerWidget<ContinueConfig>({
   name: 'Recently closed',
   description: 'Reopen a tab or window you just closed, with its history intact.',
   icon: 'history',
+  category: 'browser',
   configSchema: ContinueConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',

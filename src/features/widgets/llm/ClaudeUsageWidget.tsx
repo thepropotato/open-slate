@@ -17,8 +17,9 @@ function ClaudeUsageWidget({ sizeName }: WidgetProps<ClaudeUsageConfig>) {
 registerWidget<ClaudeUsageConfig>({
   type: 'claude-usage',
   name: 'Claude Usage',
-  description: 'Your Claude limits and spend, read on demand from your signed-in session.',
+  description: 'Your Claude limits and spend, from the account you are signed in to. Refreshes itself.',
   icon: 'stocks',
+  category: 'glance',
   configSchema: ClaudeUsageConfig,
   sizes: ['small', 'medium', 'large'],
   defaultSize: 'medium',

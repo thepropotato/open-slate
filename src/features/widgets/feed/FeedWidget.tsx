@@ -153,6 +153,7 @@ registerWidget<FeedConfig>({
   name: 'Feeds',
   description: 'Headlines from the RSS or Atom feeds you follow.',
   icon: 'feed',
+  category: 'work',
   configSchema: FeedConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',

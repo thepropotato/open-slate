@@ -2,12 +2,21 @@ import { useState } from 'react'
 import { Icon } from '@/core/icons'
 import { Button, TextInput } from '@/core/ui'
 import { allWidgets } from '@/core/widgets/registry'
-import type { AnyWidgetDefinition } from '@/core/widgets/types'
+import type { AnyWidgetDefinition, WidgetCategory } from '@/core/widgets/types'
+import { useSettings } from '@/core/settings/SettingsProvider'
 import { permissions } from '@/core/platform/browser'
 import './WidgetPicker.css'
 
 // Widget gallery. Optional permissions are requested when a widget is added,
 // not at install, so the extension asks only for what's actually used.
+
+// In this order: what people come to a dashboard for first, the decorative last.
+const SECTIONS: { id: WidgetCategory; label: string }[] = [
+  { id: 'glance', label: 'At a glance' },
+  { id: 'work', label: 'Get things done' },
+  { id: 'browser', label: 'From your browser' },
+  { id: 'extras', label: 'Extras' },
+]
 export function WidgetGallery({
   onAdd,
   onClose,
@@ -18,13 +27,16 @@ export function WidgetGallery({
   const [query, setQuery] = useState('')
   const [denied, setDenied] = useState<string | null>(null)
 
+  const { layout, widgets } = useSettings()
   const needle = query.trim().toLowerCase()
   const items = allWidgets().filter(
     (w) =>
-      !needle ||
-      w.name.toLowerCase().includes(needle) ||
-      w.description.toLowerCase().includes(needle),
+      !w.redundantIn?.includes(layout.shell) &&
+      (!needle ||
+        w.name.toLowerCase().includes(needle) ||
+        w.description.toLowerCase().includes(needle)),
   )
+  const onPage = (type: string) => widgets.instances.filter((instance) => instance.type === type).length
 
   const add = async (definition: AnyWidgetDefinition) => {
     const needs = definition.permissions ?? []
@@ -51,26 +63,42 @@ export function WidgetGallery({
           </p>
         ) : null}
 
-        <ul className="picker__grid">
-          {items.map((definition) => (
-            <li key={definition.type}>
-              <button type="button" className="picker__item" onClick={() => void add(definition)}>
-                <span className="picker__icon">
-                  <Icon name={definition.icon} />
-                </span>
-                <span className="picker__text">
-                  <span className="picker__name">{definition.name}</span>
-                  <span className="picker__desc">{definition.description}</span>
-                </span>
-                {definition.permissions?.length ? (
-                  <span className="picker__perm" title="Asks for browser access when added">
-                    <Icon name="lock" />
-                  </span>
-                ) : null}
-              </button>
-            </li>
-          ))}
-        </ul>
+        {SECTIONS.map((section) => {
+          const listed = items.filter((definition) => definition.category === section.id)
+          if (!listed.length) return null
+          return (
+            <section key={section.id} className="picker__section" aria-label={section.label}>
+              <h3 className="picker__heading">{section.label}</h3>
+              <ul className="picker__grid">
+                {listed.map((definition) => {
+                  const count = onPage(definition.type)
+                  return (
+                    <li key={definition.type}>
+                      <button type="button" className="picker__item" onClick={() => void add(definition)}>
+                        <span className="picker__icon">
+                          <Icon name={definition.icon} />
+                        </span>
+                        <span className="picker__text">
+                          <span className="picker__name">
+                            {definition.name}
+                            {count ? <span className="picker__badge">{count === 1 ? 'On your page' : `${count} on your page`}</span> : null}
+                            {definition.setupNote ? <span className="picker__badge picker__badge--setup">{definition.setupNote}</span> : null}
+                          </span>
+                          <span className="picker__desc">{definition.description}</span>
+                        </span>
+                        {definition.permissions?.length || definition.origins?.length ? (
+                          <span className="picker__perm" title="Asks for browser access when added">
+                            <Icon name="lock" />
+                          </span>
+                        ) : null}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )
+        })}
 
         {items.length === 0 ? <p className="picker__empty">No widget matches that.</p> : null}
 

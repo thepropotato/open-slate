@@ -15,12 +15,20 @@ export interface WidgetProps<Config> {
   sizeName: WidgetSizeName
 }
 
+export type WidgetCategory = 'glance' | 'work' | 'browser' | 'extras'
+
 /** Everything the app needs to know about one kind of widget; adding one touches no code outside its directory. */
 export interface WidgetDefinition<Config = Record<string, unknown>> {
   type: string
   name: string
   description: string
   icon: IconName
+  /** Which section of the gallery it is listed in. */
+  category: WidgetCategory
+  /** Shown as a badge in the gallery when adding it is not the end of setting it up. */
+  setupNote?: string
+  /** Layouts that already show the same thing, where the gallery leaves it out. */
+  redundantIn?: readonly ('dashboard' | 'classic')[]
   configSchema: ZodType<Config>
   // Every widget snaps to one of these; there is no free-form resizing.
   sizes: readonly WidgetSizeName[]

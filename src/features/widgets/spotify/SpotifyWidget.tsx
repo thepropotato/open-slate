@@ -113,6 +113,8 @@ registerWidget<SpotifyConfig>({
   name: 'Spotify',
   description: 'What is playing now, with controls for whichever device is playing it.',
   icon: 'play',
+  category: 'extras',
+  setupNote: 'Needs setup',
   configSchema: SpotifyConfig,
   sizes: ['medium', 'large', 'wide'],
   defaultSize: 'medium',

@@ -784,6 +784,7 @@ registerWidget<CalendarConfig>({
   name: 'Calendar',
   description: 'This month at a glance. Connect a calendar to see your meetings on it.',
   icon: 'calendar',
+  category: 'glance',
   configSchema: CalendarConfig,
   // Large and up only: a month is always six rows of seven, which does not fit
   // smaller without dropping the dots and the agenda.

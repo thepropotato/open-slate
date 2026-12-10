@@ -104,14 +104,15 @@ export function SettingsPanel({
       {visible.map((section) => (
         <section key={section.id} className="settings__section">
           {searching ? <h2 className="settings__sectiontitle">{section.label}</h2> : null}
-          {section.groups.map((group, index) => (
+          {section.groups.map((group) => (
             <GroupBlock
               key={group.id}
               label={group.label}
               help={group.help}
               collapsible={drawer && !searching}
-              // Long sections open on their first four groups; the rest are one click away.
-              defaultOpen={index < 4 || section.groups.length <= 5}
+              // Every group starts open: a setting behind a collapsed group was a fourth click,
+              // and nothing should be more than three. Scrolling costs less than expanding.
+              defaultOpen
             >
               <div className="settings__fields">
                 {group.fields.map((field, fieldIndex) => (

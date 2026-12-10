@@ -197,6 +197,7 @@ registerWidget<TabsConfig>({
   name: 'Open tabs',
   description: 'Jump to any open tab, and close the duplicates in one click.',
   icon: 'tabs',
+  category: 'browser',
   configSchema: TabsConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',

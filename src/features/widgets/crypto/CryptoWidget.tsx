@@ -123,6 +123,7 @@ registerWidget<CryptoConfig>({
   name: 'Crypto prices',
   description: 'Prices and 24-hour change from CoinGecko. No account needed.',
   icon: 'stocks',
+  category: 'extras',
   configSchema: CryptoConfig,
   sizes: ['small', 'medium', 'large'],
   defaultSize: 'medium',

@@ -157,6 +157,7 @@ registerWidget<GreetingConfig>({
   name: 'Greeting & Quote',
   description: 'A line that changes with the time of day, or inspirational quotes.',
   icon: 'star',
+  category: 'extras',
   configSchema: GreetingConfig,
   sizes: ['medium', 'wide', 'xlarge'],
   defaultSize: 'wide',

@@ -293,6 +293,7 @@ registerWidget<WeatherConfig>({
   name: 'Weather',
   description: 'Current conditions and a forecast, from Open-Meteo. No account needed.',
   icon: 'weather',
+  category: 'glance',
   configSchema: WeatherConfig,
   sizes: ['small', 'medium', 'large', 'xlarge'],
   defaultSize: 'medium',

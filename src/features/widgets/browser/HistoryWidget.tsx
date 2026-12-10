@@ -101,6 +101,7 @@ registerWidget<HistoryConfig>({
   name: 'History',
   description: 'Find a page you had open earlier.',
   icon: 'history',
+  category: 'browser',
   configSchema: HistoryConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',

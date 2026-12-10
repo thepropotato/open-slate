@@ -55,6 +55,7 @@ registerWidget<NotesConfig>({
   name: 'Notes',
   description: 'A scratchpad that saves as you type.',
   icon: 'notes',
+  category: 'work',
   configSchema: NotesConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',

@@ -488,6 +488,7 @@ registerWidget<TodoConfig>({
   name: 'Tasks',
   description: 'A short list of what needs doing.',
   icon: 'todo',
+  category: 'work',
   configSchema: TodoConfig,
   sizes: ['medium', 'large', 'xlarge'],
   defaultSize: 'large',
