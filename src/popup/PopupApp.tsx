@@ -223,9 +223,7 @@ export function PopupApp() {
       </section>
 
       <footer className="pop__foot">
-        <span>
-          <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd> adds this page
-        </span>
+        <Shortcut />
         <span>v{version}</span>
       </footer>
     </main>
@@ -263,5 +261,38 @@ function Pick({
         ))}
       </select>
     </label>
+  )
+}
+
+/**
+ * The shortcut Chrome actually assigned, not the one the manifest suggests: Chrome only applies a
+ * suggestion on a fresh install, and silently skips one another extension already holds, so the
+ * suggested keys could be printed here while doing nothing. With none assigned, it links to the
+ * page where one is set.
+ */
+function Shortcut() {
+  const [keys, setKeys] = useState<string | null>(null)
+  useEffect(() => {
+    if (!isExtension()) return
+    void chrome.commands.getAll().then((commands) => {
+      setKeys(commands.find((command) => command.name === '_execute_action')?.shortcut ?? '')
+    })
+  }, [])
+  if (keys === null) return <span />
+  if (!keys) {
+    return (
+      <button
+        type="button"
+        className="pop__shortcut-set"
+        onClick={() => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })}
+      >
+        Set a shortcut to add pages
+      </button>
+    )
+  }
+  return (
+    <span>
+      <kbd>{keys}</kbd> adds this page
+    </span>
   )
 }

@@ -280,6 +280,17 @@ body {
   font-size: 11px;
 }
 
+.pop__shortcut-set {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pop__shortcut-set:hover {
+  text-decoration: underline;
+}
+
 .pop__foot kbd {
   padding: 1px 5px;
   border: 1px solid var(--line);

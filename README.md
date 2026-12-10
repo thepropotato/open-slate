@@ -37,7 +37,7 @@ npm run store:shots # 1280x800 store screenshots, from the built extension
 
 ## What it does
 
-**Tiles.** A toolbar button adds the page you are on as a tile (`Alt+Shift+S`), without opening the new tab. Image tiles with the site's logo and its title under or inside the
+**Tiles.** A toolbar button adds the page you are on as a tile (`Alt+Shift+S`, or `Cmd+Shift+S` on a Mac), without opening the new tab. Image tiles with the site's logo and its title under or inside the
 tile, shown always, on hover, or never. Logos come from a bundled [Simple Icons](https://simpleicons.org)
 dataset (233 sites) with the brand colour; every other site gets its favicon
 rendered large on a plate tinted by sampling that favicon. You can also paste an
@@ -88,7 +88,7 @@ opened last and the most useful actions; typing groups results into sections.
 
 **Controls.** One labelled bar at the bottom of the page - Add, Arrange, Customise -
 that fades when you stop moving. Add is a single sheet for a tile, a folder or a
-widget. The toolbar popup (`Alt+Shift+S`) adds the page you are on and holds quick
+widget. The toolbar popup (`Alt+Shift+S`, or `Cmd+Shift+S` on a Mac) adds the page you are on and holds quick
 actions.
 
 **First run.** A fresh install opens a welcome (pick a look, optionally start with your most visited sites), a four-step tour on the real page, and a checklist that ticks itself. Progress is kept on the device, apart from settings, and "Take the tour" in the palette replays it.
