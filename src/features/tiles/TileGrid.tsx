@@ -18,10 +18,12 @@ import {
 import { triggerAdd } from '@/core/events'
 import { useSeedGate } from '@/features/onboarding/OnboardingProvider'
 import { seedTilesFromBrowser } from './seed'
+import { isDocked, toggleDockPin } from './dock'
 import { useGridArrows } from './useGridArrows'
 import { useContextMenu } from '@/features/menu/useContextMenu'
 import { useArrange } from '@/features/menu/ArrangeContext'
 import type { MenuItem } from '@/features/menu/ContextMenu'
+import { usePageMenu, withPageItems } from '@/features/menu/PageMenu'
 import './tiles.css'
 
 // Lazy: the editor carries the brand picker and the media store.
@@ -40,7 +42,8 @@ const FolderView = lazyChunk(() => import('./FolderView').then((m) => ({ default
  * `folders.ts`.
  */
 export function TileGrid() {
-  const { tiles, behavior } = useSettings()
+  const settings = useSettings()
+  const { tiles, behavior, layout } = settings
   const { update } = useSettingsActions()
   const [editorId, setEditorId] = useState<string | null>(null)
   const [hints, setHints] = useState(false)
@@ -48,6 +51,7 @@ export function TileGrid() {
   const [openFolder, setOpenFolder] = useState<string | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const arrange = useArrange()
+  const pageItems = usePageMenu()
 
   useGridArrows(gridRef, 'a.tile__plate, button.tile__plate')
 
@@ -152,6 +156,17 @@ export function TileGrid() {
               icon: 'edit',
               onSelect: () => setEditorId(tile.id),
             },
+            // Only when the dock is yours to choose; Most used picks its own.
+            ...(layout.dockSites === 'pinned'
+              ? [
+                  {
+                    id: 'dock',
+                    label: isDocked(settings, tile.id) ? 'Remove from dock' : 'Add to dock',
+                    icon: 'pin' as const,
+                    onSelect: () => update((current) => toggleDockPin(current, tile.id)),
+                  },
+                ]
+              : []),
             {
               id: 'remove',
               label: 'Remove',
@@ -161,35 +176,10 @@ export function TileGrid() {
             },
           ]
 
-      return [
-        ...forTile,
-        {
-          id: 'add',
-          label: 'Add a tile',
-          icon: 'add',
-          separatorBefore: forTile.length > 0,
-          onSelect: () => triggerAdd('tile', pageId),
-        },
-        {
-          id: 'folder',
-          label: 'New folder',
-          icon: 'folder',
-          onSelect: () => triggerAdd('folder', pageId),
-        },
-        ...(arrange.arranging
-          ? []
-          : [
-              {
-                id: 'arrange',
-                label: 'Arrange',
-                icon: 'drag' as const,
-                separatorBefore: true,
-                onSelect: arrange.start,
-              },
-            ]),
-      ]
+      // The page's own actions follow, so this menu matches one on empty space.
+      return withPageItems(forTile, pageItems({ pageId }))
     },
-    [items, remove, arrange, pageId],
+    [items, remove, pageId, layout.dockSites, settings, update, pageItems],
   )
 
   const tileMenu = useContextMenu(buildMenu)

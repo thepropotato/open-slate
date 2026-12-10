@@ -25,6 +25,7 @@ import {
 import type { AnyWidgetDefinition } from '@/core/widgets/types'
 import { setPath } from '@/core/util/path'
 import { useContextMenu } from '@/features/menu/useContextMenu'
+import { usePageMenu, withPageItems } from '@/features/menu/PageMenu'
 import { useArrange } from '@/features/menu/ArrangeContext'
 import type { MenuItem } from '@/features/menu/ContextMenu'
 import { WidgetFrame } from './WidgetFrame'
@@ -86,6 +87,7 @@ export function WidgetCanvas() {
   // Transient and page-wide; `widgets.locked` stays in the schema unread, so
   // no migration is needed.
   const arrange = useArrange()
+  const pageItems = usePageMenu()
 
   const cols = widgets.columns
 
@@ -220,29 +222,10 @@ export function WidgetCanvas() {
           ]
         : []
 
-      return [
-        ...forWidget,
-        {
-          id: 'add',
-          label: 'Add a widget',
-          icon: 'add',
-          separatorBefore: forWidget.length > 0,
-          onSelect: () => triggerAdd('widget'),
-        },
-        ...(arrange.arranging
-          ? []
-          : [
-              {
-                id: 'arrange',
-                label: 'Arrange',
-                icon: 'drag' as const,
-                separatorBefore: true,
-                onSelect: arrange.start,
-              },
-            ]),
-      ]
+      // The page's own actions follow, so this menu matches one on empty space.
+      return withPageItems(forWidget, pageItems())
     },
-    [removeWidget, arrange],
+    [removeWidget, pageItems],
   )
 
   const canvasMenu = useContextMenu(buildMenu)

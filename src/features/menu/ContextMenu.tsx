@@ -111,14 +111,16 @@ export function ContextMenu({
           }
         }}
       >
-        {items.map((item, index) => (
+        {items.map((item, index) => [
+          // Its own element, not a border on the next item, so every item keeps the same
+          // padding and the line sits exactly midway between the two groups.
+          item.separatorBefore && index > 0 ? <div key={`${item.id}:sep`} className="cmenu__sep" role="separator" /> : null,
           <button
             key={item.id}
             type="button"
             role="menuitem"
             className="cmenu__item"
             data-danger={item.danger || undefined}
-            data-sep={item.separatorBefore || undefined}
             data-active={index === active || undefined}
             onPointerEnter={() => setActive(index)}
             onClick={() => {
@@ -126,10 +128,11 @@ export function ContextMenu({
               handleClose()
             }}
           >
-            {item.icon ? <Icon name={item.icon} /> : <span className="cmenu__gap" />}
+            {/* A fixed box, so labels line up however wide each glyph is. */}
+            <span className="cmenu__icon">{item.icon ? <Icon name={item.icon} /> : null}</span>
             <span>{item.label}</span>
-          </button>
-        ))}
+          </button>,
+        ])}
       </div>
     </>,
     document.body,
