@@ -4,6 +4,7 @@ import { Icon } from '@/core/icons'
 import { Button, ColorInput, ConfirmDialog, Modal, Row, Segmented, Select, TextInput } from '@/core/ui'
 import { measureMedia, mediaStore } from '@/core/storage/blobStore'
 import { faviconUrl, isExtension } from '@/core/platform/browser'
+import { SiteImage } from './SiteImage'
 import type { AddTab } from '@/core/events'
 import { useSettings } from '@/core/settings/SettingsProvider'
 import { Tile as TileSchema, type Tile as TileModel } from '@/core/settings/schema'
@@ -429,12 +430,10 @@ function PreviewTile({ tile }: { tile: TileModel }) {
           <svg className="tile__mark tile__mark--svg" viewBox="0 0 24 24" aria-hidden="true">
             <path d={visual.art.path} />
           </svg>
-        ) : visual.art.kind === 'image' || visual.art.kind === 'favicon' ? (
-          <img
-            className={`tile__mark${visual.art.kind === 'favicon' ? ' tile__mark--favicon' : ''}`}
-            src={visual.art.src}
-            alt=""
-          />
+        ) : visual.art.kind === 'favicon' ? (
+          <SiteImage className="tile__mark tile__mark--favicon" sharp={visual.art.sharp} fallback={visual.art.src} />
+        ) : visual.art.kind === 'image' ? (
+          <img className="tile__mark" src={visual.art.src} alt="" />
         ) : visual.art.kind === 'monogram' ? (
           <span className="tile__monogram">{visual.art.text}</span>
         ) : (

@@ -28,8 +28,14 @@ cross-window jump carry it, and grouping added a permission for little gain.
 - TypeScript is pinned to 5.9 - `typescript-eslint` does not yet support TS 7.
 - Simple Icons has dropped brands whose logo licence is not permissive (Amazon,
   LinkedIn, OpenAI, Prime Video, Hotstar among them). Those tiles - and every
-  site outside the curated 233 - use the site's own favicon rendered large on a
-  plate tinted by sampling that favicon. Visually near-identical, and legally clean.
+  site outside the curated 233 - use the site's own icon on a plate tinted by
+  sampling its favicon. Visually near-identical, and legally clean.
+- That icon is the site's `apple-touch-icon` (180px) where it has one, asked of the
+  site itself (`touchIcon.ts`). Chrome's favicon cache mostly holds the 16-32px tab
+  icon and answers a larger request by repeating pixels in blocks, so drawn at tile
+  size it smeared. Sites that only declare their icons in HTML (go.dev, Notion) still
+  fall back to it: reading their HTML would need host access to every site. Icon
+  services were ruled out because they would learn every tile's site.
 - Tiles reorder in an explicit "Arrange" mode rather than on always-on drag, so a
   plain click always navigates.
 - Wallpaper dim/blur/vignette apply only to images and video. Applied to a solid or

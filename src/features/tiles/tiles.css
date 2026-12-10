@@ -120,6 +120,12 @@
   object-fit: contain;
 }
 
+/* A touch icon is a full square of its own colour, made for a phone's home screen; rounded,
+   it sits on the plate like an app icon instead of a sticker with sharp corners. */
+.tile__mark--favicon.site-image--sharp {
+  border-radius: 22%;
+}
+
 .tile__mark--svg {
   display: block;
   fill: currentColor;
@@ -292,7 +298,6 @@
   border: 1px dashed var(--line);
   background: rgb(var(--surface-base) / 45%);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow);
   color: var(--fg-subtle);
   font-size: var(--text-lg);

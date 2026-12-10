@@ -1,3 +1,4 @@
+import { SiteImage } from './SiteImage'
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react'
 import { Icon } from '@/core/icons'
 import { openUrl } from '@/core/platform/browser'
@@ -168,10 +169,13 @@ export function TileArtwork({ art, title }: { art: TileArt; title: string }) {
       </svg>
     )
   }
-  if (art.kind === 'image' || art.kind === 'favicon') {
+  if (art.kind === 'favicon') {
+    return <SiteImage className="tile__mark tile__mark--favicon" sharp={art.sharp} fallback={art.src} />
+  }
+  if (art.kind === 'image') {
     return (
       <img
-        className={`tile__mark${art.kind === 'favicon' ? ' tile__mark--favicon' : ''}`}
+        className="tile__mark"
         src={art.src}
         alt=""
         loading="lazy"

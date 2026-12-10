@@ -127,6 +127,13 @@ export const tilesSection: Section = {
       when: (s) => s.tiles.enabled,
       fields: [
         {
+          path: 'tiles.sharpIcons',
+          label: 'Sharp site icons',
+          help: "For a site without a built-in logo, asks the site itself for its large icon instead of using the browser's small one. Only that site is asked, and the icon is kept by the browser.",
+          keywords: 'favicon blurry icon quality high resolution apple touch network',
+          control: { kind: 'toggle' },
+        },
+        {
           path: 'tiles.plateStyle',
           label: 'Plate colour',
           help: 'Brand paints the tile in the site colour; neutral keeps the theme surface.',

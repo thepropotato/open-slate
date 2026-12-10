@@ -253,8 +253,15 @@ What matters is that it is **optional and never requested wholesale**:
   uploaded.
 - Browser data read through the optional permissions above is used only to render
   the page and never leaves the device.
-- Outbound requests are limited to the cases below, each behind a widget the user
-  added and a host permission the user granted:
+- A tile without a curated logo asks its own site for `/apple-touch-icon.png`
+  (then `/apple-touch-icon-precomposed.png`) through an ordinary `<img>`, with no
+  referrer, so the tile is sharp instead of a stretched 16-32px favicon. It needs no
+  permission, goes to that site and no other, is cached by the browser, and a site
+  without one is not asked again for a week. The same applies to the site list in
+  Stats. Off under Customise, Tiles, "Sharp site icons", which leaves Chrome's
+  favicon cache as the only source.
+- Apart from tile icons, outbound requests are limited to the cases below, each
+  behind a widget the user added and a host permission the user granted:
   `api.open-meteo.com` (the coordinates of a chosen place),
   `get.geojs.io` or `ipwho.is` (nothing but the request itself, answered with an
   approximate city; called once, while the weather widget is being set up),

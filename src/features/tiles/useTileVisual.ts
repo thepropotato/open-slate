@@ -7,13 +7,15 @@ import { ensureContrast, mix, readableOn } from '@/core/theme/color'
 import type { Tile, Tiles as TilesSettings } from '@/core/settings/schema'
 import { faviconTint, hostOf, monogram, resolveBrand } from './brand'
 import { formatHostTitle } from './title'
+import { touchIconUrls } from './touchIcon'
 
 export type TileArt =
   | { kind: 'brand'; path: string; colour: string }
   | { kind: 'image'; src: string }
   // Separate from `image`: a favicon is a tiny bitmap drawn near its own size
   // and never cropped.
-  | { kind: 'favicon'; src: string }
+  // `sharp` is the site's own large icon to try first; `src` is Chrome's cached favicon.
+  | { kind: 'favicon'; src: string; sharp: string[] }
   | { kind: 'monogram'; text: string; colour: string }
   /** A folder shows a small grid of the favicons it contains. */
   | { kind: 'folder'; icons: string[]; count: number }
@@ -119,8 +121,8 @@ export function useTileVisual(
               ? { kind: 'brand', path: brand.path, colour: ink }
               : kind === 'brand'
                 ? { kind: 'monogram', text: monogram(tile.url, tile.title), colour: ink }
-                : { kind: 'favicon', src: faviconArt }
+                : { kind: 'favicon', src: faviconArt, sharp: settings.sharpIcons ? touchIconUrls(tile.url) : [] }
 
     return { faviconSrc, plate, ink, art, title }
-  }, [tile, brand, tint, blobUrl, kind, host, faviconSrc, faviconArt, settings.plateStyle, palette, isFolder, childKey])
+  }, [tile, brand, tint, blobUrl, kind, host, faviconSrc, faviconArt, settings.plateStyle, settings.sharpIcons, palette, isFolder, childKey])
 }

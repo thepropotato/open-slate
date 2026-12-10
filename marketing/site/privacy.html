@@ -55,8 +55,10 @@
       <p><strong>The short version.</strong> Everything Open Slate stores - your
       tiles, settings, notes, tasks and wallpapers - stays on your own device. The
       extension has no server, no analytics and no content scripts, so it cannot
-      see the sites you visit. The only network requests it ever makes are for
-      widgets you added yourself, and each one needs a permission you granted.</p>
+      see the sites you visit. Its network requests are for widgets you added
+      yourself, each behind a permission you granted, and for the icons of sites
+      you made into tiles, asked of each of those sites alone. That last one can
+      be turned off.</p>
     </div>
 
     <h2>What is collected</h2>
@@ -113,17 +115,29 @@
     and the content of the page is never read.</p>
 
     <h2>Network requests</h2>
-    <p>Open Slate makes no request on its own behalf. Every request below belongs
-    to a widget you added, and needs a host permission you granted for that
-    specific site. None carries an identifier or an account of ours, and
-    responses are cached locally to keep the number of requests low. The one
-    exception to cookies is the usage widgets, which read your own signed-in
-    session on the provider's site (see the last row).</p>
+    <p>Open Slate makes no request on its own behalf. Every request below
+    belongs to a tile or a widget you added. A widget's requests need a host
+    permission you granted for that specific site. None carries an identifier
+    or an account of ours, and responses are cached locally to keep the number
+    of requests low. The usage widgets are the one place a request is made to
+    read your signed-in session on purpose (see the last row).</p>
     <div class="tablewrap"><table>
       <thead>
         <tr><th>Request</th><th>Sent by</th><th>What it contains</th></tr>
       </thead>
       <tbody>
+        <tr>
+          <td>The site a tile points to</td>
+          <td>Tiles without a built-in logo, and the site list in Stats</td>
+          <td>A request for that site's own large icon
+          (<code>/apple-touch-icon.png</code>), so the tile is sharp rather than a
+          stretched favicon. It goes to that site and nowhere else, with no
+          referrer, and is an ordinary image request, so it may carry that site's
+          cookies as any image from it would. The browser caches the icon, and a
+          site without one is not asked again for a week. Turn it off under
+          Customise, Tiles, Sharp site icons, and tiles use Chrome's own favicon
+          instead.</td>
+        </tr>
         <tr>
           <td><code>api.open-meteo.com</code></td>
           <td>Weather widget</td>
