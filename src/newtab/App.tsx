@@ -6,9 +6,8 @@ import { getSceneCursor, listScenes, sceneFor, setSceneCursor } from '@/core/set
 import { getWidget } from '@/core/widgets/registry'
 import { uid } from '@/core/util/id'
 import { useSettingsSync, useSyncOffer } from '@/core/settings/useSettingsSync'
-import { triggerAdd, type AddTab } from '@/core/events'
-import type { DashboardView, Pane } from '@/core/settings/schema'
-import { VIEWS } from './dashboard/Sidebar'
+import { PANEL_EVENT, triggerAdd, type AddTab, type PanelView } from '@/core/events'
+import type { Pane } from '@/core/settings/schema'
 
 const CommandPalette = lazyChunk(() =>
   import('@/features/palette/CommandPalette').then((m) => ({ default: m.CommandPalette })),
@@ -22,6 +21,9 @@ const SettingsOverlay = lazyChunk(() =>
 const SyncRestore = lazyChunk(() =>
   import('@/features/sync/SyncRestore').then((m) => ({ default: m.SyncRestore })),
 )
+const ViewPanel = lazyChunk(() =>
+  import('./views/ViewPanel').then((m) => ({ default: m.ViewPanel })),
+)
 const Onboarding = lazyChunk(() =>
   import('@/features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
 )
@@ -30,6 +32,7 @@ import { ArrangeProvider, useArrange } from '@/features/menu/ArrangeContext'
 import { useArrangeEscape } from '@/features/menu/arrange'
 import { useContextMenu } from '@/features/menu/useContextMenu'
 import type { MenuItem } from '@/features/menu/ContextMenu'
+import { PageMenuProvider, type PageMenuItems } from '@/features/menu/PageMenu'
 import { derivePanes, PageShell } from './PageShell'
 import { ArrangeBanner, Dock } from './Dock'
 import './App.css'
@@ -61,6 +64,7 @@ function NewTab() {
   const [adding, setAdding] = useState<{ tab: AddTab; pageId: string } | null>(
     deepLink.command === 'add' ? { tab: 'tile', pageId: '' } : null,
   )
+  const [panel, setPanel] = useState<PanelView | null>(null)
   const [drawerClosing, setDrawerClosing] = useState(false)
   const [drawerShown, setDrawerShown] = useState(false)
   const [settingsSection, setSettingsSection] = useState<string | undefined>(deepLink.argument)
@@ -80,22 +84,6 @@ function NewTab() {
   const [switched, setSwitched] = useState(false)
 
   const paletteEnabled = behavior.commandPalette
-  const dashboard = layout.shell === 'dashboard'
-
-  const selectView = useCallback(
-    (view: DashboardView) => {
-      update((current) => ({ ...current, layout: { ...current.layout, view } }))
-      contentRef.current?.scrollTo({ top: 0 })
-    },
-    [update],
-  )
-
-  const toggleSidebar = useCallback(() => {
-    update((current) => ({
-      ...current,
-      layout: { ...current.layout, sidebar: current.layout.sidebar === 'collapsed' ? 'expanded' : 'collapsed' },
-    }))
-  }, [update])
 
   // A band switched off does not get a tab.
   const panes = useMemo(
@@ -168,13 +156,7 @@ function NewTab() {
         setPaletteOpen((open) => !open)
       }
       // Keyed on `code` so the shortcut is the physical digit whatever the layout.
-      const view = dashboard ? VIEWS.find((item) => event.code === `Digit${item.key}`) : undefined
-      if (view) {
-        event.preventDefault()
-        selectView(view.id)
-        return
-      }
-      const digit = dashboard ? null : /^Digit([12])$/.exec(event.code)
+      const digit = /^Digit([12])$/.exec(event.code)
       if (digit) {
         const pane = panes[Number(digit[1]) - 1]
         if (!pane) return
@@ -184,7 +166,7 @@ function NewTab() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paletteEnabled, panes, showPane, arrange, dashboard, selectView])
+  }, [paletteEnabled, panes, showPane, arrange])
 
   useArrangeEscape(arrange.arranging, arrange.stop)
 
@@ -229,48 +211,51 @@ function NewTab() {
     return () => window.removeEventListener('open-slate:add', onAdd)
   }, [])
 
+  const pageItems = useCallback<PageMenuItems>(
+    ({ pageId = '' } = {}) => [
+      { id: 'add-tile', label: 'Add a tile', icon: 'add', onSelect: () => triggerAdd('tile', pageId) },
+      { id: 'add-widget', label: 'Add a widget', icon: 'layers', onSelect: () => triggerAdd('widget') },
+      { id: 'add-folder', label: 'New folder', icon: 'folder', onSelect: () => triggerAdd('folder', pageId) },
+      {
+        id: 'arrange',
+        label: arrange.arranging ? 'Done arranging' : 'Arrange the page',
+        icon: arrange.arranging ? 'check' : 'move',
+        separatorBefore: true,
+        onSelect: arrange.arranging ? arrange.stop : arrange.start,
+      },
+      {
+        id: 'wallpaper',
+        label: 'Change wallpaper',
+        icon: 'image',
+        separatorBefore: true,
+        onSelect: () => openSettings('background'),
+      },
+      ...(paletteEnabled
+        ? [{ id: 'palette', label: 'Find anything', icon: 'search' as const, onSelect: () => setPaletteOpen(true) }]
+        : []),
+      { id: 'settings', label: 'Customise', icon: 'settings', onSelect: () => openSettings() },
+    ],
+    [arrange, openSettings, paletteEnabled],
+  )
+
   const buildPageMenu = useCallback(
     (event: React.MouseEvent): MenuItem[] => {
       if (event.defaultPrevented) return []
       const target = event.target as HTMLElement | null
       if (target?.closest('input, textarea, [contenteditable="true"]')) return []
-
-      return [
-        {
-          id: 'arrange',
-          label: arrange.arranging ? 'Done arranging' : 'Arrange the page',
-          icon: arrange.arranging ? 'check' : 'drag',
-          onSelect: arrange.arranging ? arrange.stop : arrange.start,
-        },
-        {
-          id: 'wallpaper',
-          label: 'Change wallpaper',
-          icon: 'image',
-          separatorBefore: true,
-          onSelect: () => openSettings('background'),
-        },
-        ...(paletteEnabled
-          ? [
-              {
-                id: 'palette',
-                label: 'Command palette',
-                icon: 'search' as const,
-                onSelect: () => setPaletteOpen(true),
-              },
-            ]
-          : []),
-        {
-          id: 'settings',
-          label: 'Settings',
-          icon: 'settings',
-          onSelect: () => openSettings(),
-        },
-      ]
+      return pageItems()
     },
-    [arrange, openSettings, paletteEnabled],
+    [pageItems],
   )
 
   const pageMenu = useContextMenu(buildPageMenu)
+
+  // Widgets open the panel too (Screen time opens Stats), without a prop through the grid.
+  useEffect(() => {
+    const onPanel = (event: Event) => setPanel((event as CustomEvent<{ view: PanelView }>).detail.view)
+    window.addEventListener(PANEL_EVENT, onPanel)
+    return () => window.removeEventListener(PANEL_EVENT, onPanel)
+  }, [])
 
   // Ensure Chrome's default context menu is never shown anywhere on the new tab page,
   // except when interacting directly with editable text fields.
@@ -287,6 +272,7 @@ function NewTab() {
   return (
     <>
       <DraftPreview active={settingsOpen}>
+      <PageMenuProvider value={pageItems}>
       <PageShell
       active={active}
       onSelectPane={showPane}
@@ -294,27 +280,24 @@ function NewTab() {
       contentRef={contentRef}
       onContextMenu={pageMenu.onContextMenu}
       drawerOpen={settingsOpen && drawerShown && !drawerClosing}
-      onSelectView={selectView}
-      onToggleSidebar={toggleSidebar}
-      actions={{
-        // Home is the widgets' view; everywhere else, adding means a site.
-        onAdd: () => triggerAdd(layout.view === 'home' ? 'widget' : 'tile'),
-        onArrange: arrange.arranging ? arrange.stop : arrange.start,
-        onSettings: () => openSettings(),
-        onWarm: () => SettingsOverlay.preload(),
-        onPalette: paletteEnabled ? () => setPaletteOpen(true) : undefined,
-        arranging: arrange.arranging,
-      }}
     >
-      {/* The sidebar carries these in the dashboard. */}
-      {dashboard ? null : <Dock
+      <Dock
         arranging={arrange.arranging}
         zen={appearance.zenMode}
         onAdd={() => triggerAdd(active === 'widgets' && layout.viewMode === 'tabs' ? 'widget' : 'tile')}
         onArrange={arrange.arranging ? arrange.stop : arrange.start}
         onSettings={() => openSettings()}
         onWarm={() => SettingsOverlay.preload()}
-      />}
+        onPalette={paletteEnabled ? () => setPaletteOpen(true) : undefined}
+        onPanel={setPanel}
+        onAllSites={() => showPane('tiles')}
+        onChooseSites={() => openSettings('layout')}
+      />
+      {panel ? (
+        <Suspense fallback={null}>
+          <ViewPanel view={panel} onView={setPanel} onClose={() => setPanel(null)} />
+        </Suspense>
+      ) : null}
       {arrange.arranging ? <ArrangeBanner onDone={arrange.stop} /> : null}
 
       {pageMenu.menu}
@@ -332,6 +315,7 @@ function NewTab() {
       ) : null}
 
       </PageShell>
+      </PageMenuProvider>
       </DraftPreview>
 
       {/* Only a fresh install has anything to show, so nobody else pays for the chunk. */}

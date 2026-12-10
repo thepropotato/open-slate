@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '@/core/icons'
 import { Button } from '@/core/ui'
-import { faviconUrl } from '@/core/platform/browser'
 import {
   dayKey,
   daySeconds,
@@ -12,6 +11,7 @@ import {
   type DayStats,
 } from '@/core/stats/store'
 import { clearStats, disableStats, enableStats, useStats } from '@/core/stats/useStats'
+import { SiteIcon } from './SiteIcon'
 import { ViewHead } from './ViewHead'
 
 type Range = 'today' | 'week' | 'month'
@@ -143,7 +143,7 @@ function StatTile({ label, value, note, host }: { label: string; value: string; 
     <div className="stat-tile surface">
       <span className="stat-tile__label">{label}</span>
       <span className="stat-tile__value">
-        {host ? <img src={faviconUrl(`https://${host}/`, 32)} alt="" /> : null}
+        {host ? <SiteIcon host={host} size={22} /> : null}
         {value}
       </span>
       <span className="stat-tile__note">{note}</span>
@@ -181,7 +181,7 @@ function SiteList({ sites }: { sites: ReturnType<typeof totals> }) {
       {sites.map((site) => (
         <li key={site.host}>
           <a href={`https://${site.host}/`} className="site-list__row">
-            <img src={faviconUrl(`https://${site.host}/`, 32)} alt="" />
+            <SiteIcon host={site.host} size={18} />
             <span className="site-list__host">{site.host}</span>
             <span className="site-list__time">{formatDuration(site.seconds)}</span>
             <span className="site-list__visits">{site.visits} {site.visits === 1 ? 'visit' : 'visits'}</span>

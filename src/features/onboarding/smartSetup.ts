@@ -26,15 +26,17 @@ interface Rule {
 
 // Most specific first; each widget is added once whatever matched it.
 const RULES: Rule[] = [
-  { widget: 'claude-usage', hosts: ['claude.ai'], reason: 'You use Claude, so your Claude limits are on Home' },
-  { widget: 'chatgpt-usage', hosts: ['chatgpt.com', 'chat.openai.com'], reason: 'You use ChatGPT, so your ChatGPT limits are on Home' },
+  { widget: 'claude-usage', hosts: ['claude.ai'], reason: 'You use Claude, so your Claude limits are on your page' },
+  { widget: 'chatgpt-usage', hosts: ['chatgpt.com', 'chat.openai.com'], reason: 'You use ChatGPT, so your ChatGPT limits are on your page' },
   {
     widget: 'timer',
     hosts: ['github.com', 'gitlab.com', 'linear.app', 'stackoverflow.com', 'atlassian.net', 'vercel.com', 'figma.com'],
-    reason: 'You build things, so a focus timer is on Home',
+    reason: 'You build things, so a focus timer is on your page',
   },
 ]
 
+// The page has no header of its own, so the greeting and clock a new profile starts with stay first.
+const FIRST = ['greeting', 'clock']
 // Useful to anyone and needing no permission or account.
 const ALWAYS = ['screentime', 'todo', 'notes']
 
@@ -44,7 +46,7 @@ export async function planSetup(): Promise<SetupPlan> {
   const hosts = new Set(tiles.slice(0, fromBrowser).map((tile) => hostOf(tile.url)))
   const matches = (host: string) => [...hosts].some((seen) => seen === host || seen.endsWith(`.${host}`))
 
-  const widgets: string[] = []
+  const widgets: string[] = [...FIRST]
   const reasons: string[] = []
   for (const rule of RULES) {
     if (!rule.hosts.some(matches) || widgets.includes(rule.widget)) continue

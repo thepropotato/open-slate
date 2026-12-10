@@ -34,30 +34,14 @@ const STEPS = [
   },
   {
     target: 'dock',
-    title: 'Add things from the plus',
-    body: 'Tiles, widgets and folders all start there. Customise sits beside it, with a live preview.',
+    title: 'Everything else is in the dock',
+    body: 'Your first sites, then Stats and AI limits, then Add, Arrange and Customise. Tiles, widgets and folders all start from the plus.',
   },
   {
     target: 'toolbar',
     title: 'Save any page as a tile',
     body: 'Pin Open Slate from the puzzle icon in Chrome’s toolbar. One click there adds the page you are on, without opening a new tab.',
   },
-] as const
-
-// The dashboard's dock and sidebar sit where the classic page's tiles and corner bar did.
-const DASHBOARD_STEPS = [
-  STEPS[0],
-  {
-    target: 'tiles',
-    title: 'Your sites, in the dock',
-    body: 'Your most visited sites, always at the foot of the page. All of them, with folders and pages, are under Sites.',
-  },
-  {
-    target: 'dock',
-    title: 'Everything is in the sidebar',
-    body: `Home, Sites, Stats and AI limits are one click away, or ${MOD} 1 to 4. Add, Arrange and Customise sit at the bottom.`,
-  },
-  STEPS[3],
 ] as const
 
 /** What the new tab tells the checklist is happening, so it can tick items off. */
@@ -202,7 +186,7 @@ function Tour() {
   const [box, setBox] = useState<Box | null>(null)
   const [cardHeight, setCardHeight] = useState(180)
   const card = useRef<HTMLDivElement>(null)
-  const steps = useSettings().layout.shell === 'dashboard' ? DASHBOARD_STEPS : STEPS
+  const steps = STEPS
   const step = steps[index]!
   const last = index === steps.length - 1
 

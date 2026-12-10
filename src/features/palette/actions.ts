@@ -84,7 +84,7 @@ export function buildActions(
           {
             id: 'arrange:toggle',
             title: 'Arrange the page',
-            icon: 'drag' as const,
+            icon: 'move' as const,
             keywords: 'arrange layout widgets tiles move reorder edit customize',
             shortcut: 'E',
             common: true,

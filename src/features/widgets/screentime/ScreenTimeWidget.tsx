@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { Icon } from '@/core/icons'
 import { faviconUrl } from '@/core/platform/browser'
-import { useSettingsActions } from '@/core/settings/SettingsProvider'
+import { openPanel } from '@/core/events'
 import { dayKey, daySeconds, daysBack, emptyDay, formatDuration, totals } from '@/core/stats/store'
 import { enableStats, useStats } from '@/core/stats/useStats'
 import { registerWidget } from '@/core/widgets/registry'
@@ -15,8 +15,7 @@ type ScreenTimeConfig = z.infer<typeof ScreenTimeConfig>
 
 function ScreenTimeWidget({ sizeName }: WidgetProps<ScreenTimeConfig>) {
   const stats = useStats()
-  const { update } = useSettingsActions()
-  const openStats = () => update((current) => ({ ...current, layout: { ...current.layout, view: 'stats' } }))
+  const openStats = () => openPanel('stats')
 
   if (!stats.ready) return <div className="screentime" />
   if (!stats.on && Object.keys(stats.days).length === 0) {

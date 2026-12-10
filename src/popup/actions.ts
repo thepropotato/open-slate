@@ -40,8 +40,8 @@ export const popupActions: PopupAction[] = [
     },
   },
   { id: 'search', label: 'Search', icon: 'search', run: () => openApp('#palette') },
-  { id: 'arrange', label: 'Arrange', icon: 'drag', run: () => openApp('#arrange') },
-  { id: 'customise', label: 'Customise', icon: 'sliders', run: () => openApp('#settings') },
+  { id: 'arrange', label: 'Arrange', icon: 'move', run: () => openApp('#arrange') },
+  { id: 'customise', label: 'Customise', icon: 'settings', run: () => openApp('#settings') },
   {
     id: 'theme',
     label: 'Theme',

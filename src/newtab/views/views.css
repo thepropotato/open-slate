@@ -1,113 +1,4 @@
-.page.page--dashboard {
-  --sidebar-w: 212px;
-  --dock-h: 0px;
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  height: 100%;
-  overflow: hidden;
-}
-
-.page--dashboard[data-sidebar='collapsed'] {
-  --sidebar-w: 68px;
-}
-
-/* Narrow windows get the rail whatever the setting says: labels would take the page. */
-@media (max-width: 900px) {
-  .page.page--dashboard {
-    --sidebar-w: 68px;
-  }
-  .page--dashboard .sidebar__label {
-    display: none;
-  }
-}
-
-.page--dashboard[data-dock='true'] {
-  --dock-h: 96px;
-}
-
-/* ---- Sidebar ---- */
-
-.sidebar {
-  position: relative;
-  z-index: var(--z-overlay);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space);
-  margin: 12px 0 12px 12px;
-  padding: 10px;
-  border-radius: var(--radius-lg);
-  background: rgb(var(--surface-base) / 72%);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  font-family: var(--ui-font, var(--font));
-  overflow: hidden;
-}
-
-.sidebar__group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-/* Every item has a fixed box: nothing on the rail moves when the pointer reaches it. */
-.sidebar__item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 40px;
-  padding: 0 13px;
-  border-radius: var(--radius-sm);
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
-  font-weight: 560;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.sidebar__item .icon {
-  flex: none;
-  width: 18px;
-  font-size: 15px;
-}
-
-.sidebar__item:hover {
-  background: rgb(var(--surface-tint, 255 255 255) / 8%);
-  color: var(--fg);
-}
-
-.sidebar__item[aria-current='page'] {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-
-.sidebar__item[data-hot='true'] {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-
-.sidebar[data-collapsed='true'] .sidebar__label {
-  display: none;
-}
-
-.sidebar__toggle {
-  color: var(--fg-subtle);
-}
-
 /* ---- Views ---- */
-
-.dash {
-  position: relative;
-  z-index: var(--z-content);
-  height: 100%;
-  overflow-y: auto;
-  scrollbar-width: none;
-  overflow-anchor: none;
-  padding: 28px min(var(--space-xl), 4vw) calc(var(--dock-h) + 24px);
-}
 
 .view {
   display: flex;
@@ -116,10 +7,6 @@
   width: 100%;
   max-width: var(--dash-max, 1180px);
   margin-inline: auto;
-}
-
-.view[hidden] {
-  display: none;
 }
 
 .view__head {
@@ -143,47 +30,6 @@
   max-width: 62ch;
 }
 
-/* ---- Home ---- */
-
-.home-head {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-shadow: 0 1px 12px rgb(0 0 0 / 25%);
-}
-
-.home-head__greeting {
-  color: var(--fg-muted);
-  font-size: var(--text-md);
-  font-weight: 560;
-}
-
-.home-head__row {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-
-.home-head__time {
-  font-size: clamp(44px, 6vw, 72px);
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.home-head__date {
-  color: var(--fg-muted);
-  font-size: var(--text-lg);
-}
-
-/* Left-aligned under the header, rather than centred on a page that is not centred. */
-.view--home .searchband {
-  align-items: flex-start;
-  margin-block-start: 0;
-}
-
 /* ---- AI ---- */
 
 .ai-grid {
@@ -196,134 +42,6 @@
   min-height: 280px;
   padding: var(--space);
   border-radius: var(--radius-lg);
-}
-
-/* ---- Dock ---- */
-
-.sdock {
-  position: absolute;
-  left: calc(var(--sidebar-w) + 12px + (100% - var(--sidebar-w) - 12px) / 2);
-  bottom: 14px;
-  z-index: var(--z-overlay);
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  padding: 8px 10px;
-  max-width: calc(100% - var(--sidebar-w) - 48px);
-  border-radius: 22px;
-  background: rgb(var(--surface-base) / 68%);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  box-shadow: 0 18px 50px rgb(0 0 0 / 30%);
-  transform: translateX(-50%);
-}
-
-.sdock__item {
-  position: relative;
-  display: block;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  transform-origin: 50% 100%;
-  transition: transform var(--dur-fast) var(--ease);
-  cursor: pointer;
-}
-
-/*
- * Magnifies upward only, from the bottom edge: the items keep their slots, so the
- * one under the pointer never slides out from under it.
- */
-@media (prefers-reduced-motion: no-preference) {
-  .sdock__item:hover {
-    transform: scale(1.32);
-  }
-  .sdock__item:hover + .sdock__item,
-  .sdock__item:has(+ .sdock__item:hover) {
-    transform: scale(1.12);
-  }
-}
-
-.sdock__plate {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 13px;
-  background: var(--bg-elevated);
-  color: var(--fg);
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 22%);
-}
-
-.sdock__plate .tile__mark,
-.sdock__plate .tile__mark--svg {
-  width: 56%;
-  height: 56%;
-  object-fit: contain;
-}
-
-.sdock__plate .tile__mark--favicon {
-  width: 50%;
-  height: 50%;
-}
-
-.sdock__plate .tile__monogram {
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.sdock__plate .tile__folder {
-  display: grid;
-  grid-template-columns: repeat(2, 14px);
-  gap: 3px;
-}
-
-.sdock__plate .tile__folder img {
-  width: 14px;
-  height: 14px;
-}
-
-.sdock__item--all .sdock__plate {
-  background: rgb(var(--surface-tint, 255 255 255) / 10%);
-  font-size: 18px;
-}
-
-.sdock__item::after {
-  content: attr(data-label);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 10px);
-  padding: 4px 9px;
-  border-radius: var(--radius-sm);
-  background: rgb(0 0 0 / 78%);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 560;
-  white-space: nowrap;
-  transform: translateX(-50%) scale(calc(1 / 1.32));
-  transform-origin: 50% 100%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur-fast) var(--ease);
-}
-
-.sdock__item:hover::after,
-.sdock__item:focus-visible::after {
-  opacity: 1;
-}
-
-.sdock__sep {
-  align-self: stretch;
-  width: 1px;
-  margin: 4px 4px;
-  background: var(--line);
-}
-
-/* Settings has its own panel; the rail and dock would only sit half under it. */
-.page--dashboard[data-drawer='true'] .sdock {
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* ---- Stats ---- */
@@ -408,7 +126,7 @@
   text-overflow: ellipsis;
 }
 
-.stat-tile__value img {
+.stat-tile__value .site-icon {
   width: 22px;
   height: 22px;
   border-radius: 5px;
@@ -574,7 +292,7 @@
   background: rgb(var(--surface-tint, 255 255 255) / 6%);
 }
 
-.site-list__row img {
+.site-list__row .site-icon {
   width: 18px;
   height: 18px;
   border-radius: 4px;
@@ -666,4 +384,98 @@
 
 .link-btn--danger {
   color: #e5484d;
+}
+
+/* ---- Panel ---- */
+
+.vpanel {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: blur(6px);
+  animation: vpanel-fade var(--dur) var(--ease) both;
+}
+
+.vpanel__card {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  /* One fixed height for both tabs, so switching between them never moves the tabs themselves. */
+  height: min(820px, 100%);
+  border-radius: var(--radius-lg);
+  /* Opaque: the page's own tiles showing through made the numbers hard to read. */
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 100px rgb(0 0 0 / 45%);
+  font-family: var(--ui-font, var(--font));
+  overflow: hidden;
+  animation: vpanel-rise var(--dur-slow, 300ms) var(--ease) both;
+}
+
+.vpanel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+
+.vpanel__bar .seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: var(--text-sm);
+}
+
+.vpanel__close {
+  /* Lines the glyph up with the padding, as the tabs are on the left. */
+  margin-inline-end: -9px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  color: var(--fg-muted);
+}
+
+.vpanel__close:hover {
+  background: rgb(var(--surface-tint) / 10%);
+  color: var(--fg);
+}
+
+.vpanel__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+}
+
+@keyframes vpanel-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vpanel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vpanel,
+  .vpanel__card {
+    animation: none;
+  }
+}
+
+.site-icon {
+  flex: none;
+}
+
+.site-icon.site-image--sharp {
+  border-radius: 22%;
 }

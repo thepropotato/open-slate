@@ -7,58 +7,8 @@ export const layoutSection: Section = {
   icon: 'layout',
   groups: [
     {
-      id: 'style',
-      label: 'Style',
-      fields: [
-        {
-          path: 'layout.shell',
-          label: 'Layout',
-          help: 'A dashboard with a sidebar, views and a dock, or the classic single page of search, tiles and widgets.',
-          keywords: 'dashboard classic sidebar old layout page',
-          control: {
-            kind: 'segmented',
-            options: [
-              { value: 'dashboard', label: 'Dashboard' },
-              { value: 'classic', label: 'Classic' },
-            ],
-          },
-        },
-        {
-          path: 'layout.sidebar',
-          label: 'Sidebar',
-          help: 'Icons with their names, or icons alone. Narrow windows always get icons alone.',
-          keywords: 'sidebar collapse rail labels',
-          when: (s) => s.layout.shell === 'dashboard',
-          control: {
-            kind: 'segmented',
-            options: [
-              { value: 'expanded', label: 'Names' },
-              { value: 'collapsed', label: 'Icons' },
-            ],
-          },
-        },
-        {
-          path: 'layout.dock',
-          label: 'Dock',
-          help: 'Your first sites along the foot of every view.',
-          keywords: 'dock taskbar sites bottom bar',
-          when: (s) => s.layout.shell === 'dashboard',
-          control: { kind: 'toggle' },
-        },
-        {
-          path: 'layout.dockCount',
-          label: 'Sites in the dock',
-          keywords: 'dock count number',
-          when: (s) => s.layout.shell === 'dashboard' && s.layout.dock,
-          control: { kind: 'slider', min: 3, max: 16, step: 1 },
-        },
-      ],
-    },
-    {
       id: 'view',
       label: 'View',
-      // Bands and panes are the classic page's; the dashboard has views instead.
-      when: (s) => s.layout.shell === 'classic',
       fields: [
         {
           path: 'layout.viewMode',
@@ -126,6 +76,34 @@ export const layoutSection: Section = {
           path: 'layout.gap',
           label: 'Gap between bands',
           control: { kind: 'slider', min: 0, max: 120, step: 2, unit: 'px' },
+        },
+      ],
+    },
+    {
+      id: 'dock',
+      label: 'Dock',
+      fields: [
+        {
+          path: 'layout.dockSites',
+          label: 'Sites in the dock',
+          help: 'Your picks: right-click any tile and choose Add to dock. Most used: your top sites from Stats over the last week, kept up to date.',
+          keywords: 'dock taskbar sites bottom bar pin pinned most used top',
+          control: {
+            kind: 'segmented',
+            options: [
+              { value: 'pinned', label: 'Your picks' },
+              { value: 'top', label: 'Most used' },
+              { value: 'off', label: 'Off' },
+            ],
+          },
+        },
+        {
+          path: 'layout.dockCount',
+          label: 'How many',
+          help: 'The most the dock shows when it chooses for you. Your picks are never cut short.',
+          keywords: 'dock count number sites',
+          when: (s) => s.layout.dockSites !== 'off',
+          control: { kind: 'slider', min: 3, max: 16, step: 1 },
         },
       ],
     },

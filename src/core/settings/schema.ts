@@ -32,7 +32,7 @@ export const Appearance = z.object({
   // Family names added from Google Fonts. Fetched only when one is chosen.
   customFonts: z.array(z.string().regex(/^[A-Za-z0-9][A-Za-z0-9 ]{0,59}$/)).default([]),
   fontScale: z.number().min(0.75).max(1.5).default(1),
-  surface: z.enum(['glass', 'solid', 'outline', 'none']).default('glass'),
+  surface: z.enum(['glass', 'liquid', 'solid', 'outline', 'none']).default('glass'),
   surfaceOpacity: unit.default(0.4),
   surfaceBlur: z.number().min(0).max(40).default(18),
   shadow: z.enum(['none', 'soft', 'strong']).default('none'),
@@ -97,6 +97,8 @@ export const Tiles = z.object({
   // brand: plate is brand-coloured, mark black/white. neutral: theme surface, brand mark.
   // tinted: wash of brand for both. transparent: no plate.
   plateStyle: z.enum(['brand', 'neutral', 'tinted', 'transparent']).default('tinted'),
+  // Asks a site for its own large icon when there is no curated logo; see touchIcon.ts.
+  sharpIcons: z.boolean().default(true),
   imageFit: z.enum(['cover', 'contain']).default('contain'),
   imagePadding: z.number().min(0).max(40).default(32),
   hoverEffect: z.enum(['none', 'lift', 'zoom', 'glow', 'tilt']).default('lift'),
@@ -176,7 +178,7 @@ export const WidgetInstance = z.object({
   // Validated by the owning widget's schema, not here.
   config: z.record(z.string(), z.unknown()).prefault({}),
   // Null inherits `appearance.surface`.
-  surface: z.enum(['glass', 'solid', 'outline', 'none']).nullable().default(null),
+  surface: z.enum(['glass', 'liquid', 'solid', 'outline', 'none']).nullable().default(null),
 })
 export type WidgetInstance = z.infer<typeof WidgetInstance>
 
@@ -210,9 +212,6 @@ export const Widgets = z.object({
 export const Pane = z.enum(['widgets', 'tiles'])
 export type Pane = z.infer<typeof Pane>
 
-export const DashboardView = z.enum(['home', 'sites', 'stats', 'ai'])
-export type DashboardView = z.infer<typeof DashboardView>
-
 export const Layout = z.object({
   // Which bands appear, and in what order. The shell always hoists search to the
   // top, so its position here only decides whether it appears at all.
@@ -226,13 +225,13 @@ export const Layout = z.object({
   defaultPane: z.enum(['last', 'widgets', 'tiles']).default('last'),
   // Written on every switch so `defaultPane: 'last'` has something to read.
   lastPane: Pane.default('widgets'),
-  // `dashboard` is the sidebar, views and dock; `classic` is the single page of bands above.
-  shell: z.enum(['dashboard', 'classic']).default('dashboard'),
-  // The dashboard view on screen, remembered so a new tab opens where the last one was left.
-  view: DashboardView.default('home'),
-  sidebar: z.enum(['expanded', 'collapsed']).default('expanded'),
-  dock: z.boolean().default(true),
-  // How many of the first page's tiles the dock carries; the rest are one click away in Sites.
+  // Which sites lead the dock: the ones you pick, your most used from Stats, or none. Its
+  // tools stay either way.
+  dockSites: z.enum(['pinned', 'top', 'off']).default('pinned'),
+  // Tile ids, in the order they were pinned. Null until the first pin or unpin, and until then
+  // the dock shows the first tiles, so a fresh install's dock is not empty.
+  dockPins: z.array(z.string()).nullable().default(null),
+  // The most the dock shows when it is choosing for you: most used, or the first tiles.
   dockCount: z.number().int().min(3).max(16).default(10),
 }).prefault({})
 

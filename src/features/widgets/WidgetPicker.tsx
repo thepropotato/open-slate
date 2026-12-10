@@ -27,14 +27,13 @@ export function WidgetGallery({
   const [query, setQuery] = useState('')
   const [denied, setDenied] = useState<string | null>(null)
 
-  const { layout, widgets } = useSettings()
+  const { widgets } = useSettings()
   const needle = query.trim().toLowerCase()
   const items = allWidgets().filter(
     (w) =>
-      !w.redundantIn?.includes(layout.shell) &&
-      (!needle ||
-        w.name.toLowerCase().includes(needle) ||
-        w.description.toLowerCase().includes(needle)),
+      !needle ||
+      w.name.toLowerCase().includes(needle) ||
+      w.description.toLowerCase().includes(needle),
   )
   const onPage = (type: string) => widgets.instances.filter((instance) => instance.type === type).length
 

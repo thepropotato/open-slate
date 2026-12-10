@@ -27,8 +27,6 @@ export interface WidgetDefinition<Config = Record<string, unknown>> {
   category: WidgetCategory
   /** Shown as a badge in the gallery when adding it is not the end of setting it up. */
   setupNote?: string
-  /** Layouts that already show the same thing, where the gallery leaves it out. */
-  redundantIn?: readonly ('dashboard' | 'classic')[]
   configSchema: ZodType<Config>
   // Every widget snaps to one of these; there is no free-form resizing.
   sizes: readonly WidgetSizeName[]
