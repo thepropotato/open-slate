@@ -77,11 +77,16 @@ rate-limit windows and reset times - as those services already show them. They
 work without an API key by reading the session the user is already signed in to,
 which is why they need `scripting` and one host.
 
-A refresh, and only a refresh, does this: the service worker finds an existing
-tab on `claude.ai` or `chatgpt.com`, or opens one in the background, calls
-`chrome.scripting.executeScript` on that tab with a single function that requests
-the provider's own usage endpoint, and closes the tab again if it opened one. The
-reply is validated against a Zod schema and cached locally. See
+A refresh reads the provider's own usage endpoint in the least visible way that
+works. The service worker first requests it directly, using the host permission
+and the session the user is already signed in with. If that is refused, it calls
+`chrome.scripting.executeScript` on a tab on `claude.ai` or `chatgpt.com` that is
+already open, with a single function that makes the same request. Only a refresh
+the user asks for, with the widget's refresh button, opens such a tab in the
+background when none is open, and closes it again afterwards. The widget refreshes
+itself when a new tab opens and the last reading is over two minutes old, and every
+five minutes while the page is visible; those automatic refreshes never open a tab.
+The reply is validated against a Zod schema and cached locally. See
 `readProviderUsage` in `src/background/service-worker.ts` and the two adapters in
 `src/features/widgets/llm/`.
 

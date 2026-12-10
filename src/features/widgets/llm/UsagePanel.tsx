@@ -3,6 +3,8 @@ import { Icon } from '@/core/icons'
 import { BrandMark } from './BrandMark'
 import type { WidgetSizeName } from '@/core/widgets/types'
 import {
+  AUTO_REFRESH_MS,
+  STALE_MS,
   hasAccess,
   hasNumbers,
   readCache,
@@ -56,6 +58,40 @@ export function UsagePanel({
       setBusy(false)
     }
   }, [provider.id])
+
+  // Automatic refreshes keep whatever reading there is when they fail: a passing error from a
+  // refresh nobody asked for is not worth replacing the numbers with.
+  const quietRefresh = useCallback(async () => {
+    const cached = await readCache(provider.id)
+    if (cached && Date.now() - cached.at < STALE_MS) {
+      setCache(cached)
+      return
+    }
+    try {
+      setCache(await refreshUsage(provider.id, { quiet: true }))
+      setError(null)
+    } catch {
+      // Left for the manual refresh to report.
+    }
+  }, [provider.id])
+
+  useEffect(() => {
+    if (phase !== 'ready') return
+    // After the first paint, so a new tab never waits on a provider to draw.
+    const first = setTimeout(() => void quietRefresh(), 0)
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') void quietRefresh()
+    }, AUTO_REFRESH_MS)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void quietRefresh()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearTimeout(first)
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [phase, quietRefresh])
 
   const grant = useCallback(async () => {
     const ok = await requestAccess(provider)

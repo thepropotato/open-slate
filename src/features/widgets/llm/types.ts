@@ -39,6 +39,10 @@ export interface ProviderAdapter {
   host: string
   /** URL opened when we need a tab on this origin. */
   tabUrl: string
-  /** Injected into a tab on `origins[0]`; runs in the page's MAIN world. */
-  fetchInPage: () => Promise<PageResult>
+  /**
+   * Reads the signed-in account's usage. Called with an empty base when injected into a tab on
+   * `origins[0]` (MAIN world, relative URLs), and with the origin when the service worker calls
+   * it directly with the session's cookies.
+   */
+  fetchInPage: (base: string) => Promise<PageResult>
 }

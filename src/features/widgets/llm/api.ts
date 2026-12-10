@@ -88,8 +88,16 @@ function devStub(providerId: string): ProviderUsage {
   }
 }
 
-// Delegates to the service worker, which owns the tab and scripting APIs.
-export async function refreshUsage(providerId: string): Promise<CachedUsage> {
+/** How old a reading may be before a new tab refreshes it unasked. */
+export const STALE_MS = 2 * 60_000
+/** How often a visible tab refreshes a reading on its own. */
+export const AUTO_REFRESH_MS = 5 * 60_000
+
+/**
+ * Delegates to the service worker, which owns the tab and scripting APIs. `quiet` is an
+ * automatic refresh: it never opens a tab on the provider.
+ */
+export async function refreshUsage(providerId: string, { quiet = false } = {}): Promise<CachedUsage> {
   if (!isExtension()) {
     const entry = { at: Date.now(), usage: devStub(providerId) }
     await writeCache(providerId, entry)
@@ -99,6 +107,7 @@ export async function refreshUsage(providerId: string): Promise<CachedUsage> {
   const res = (await chrome.runtime.sendMessage({
     type: 'usage:refresh',
     provider: providerId,
+    quiet,
   })) as { ok: true; usage: unknown } | { ok: false; reason: string } | undefined
 
   if (!res) throw new Error('The background worker did not respond.')

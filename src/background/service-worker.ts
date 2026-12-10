@@ -89,7 +89,7 @@ async function advanceSlideshow(): Promise<void> {
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === 'usage:refresh') {
-    void readProviderUsage(String(message.provider)).then(sendResponse, (error: unknown) =>
+    void readProviderUsage(String(message.provider), message.quiet === true).then(sendResponse, (error: unknown) =>
       sendResponse({ ok: false, reason: describeError(error) }),
     )
     return true // keep the message channel open for the async response
@@ -141,8 +141,15 @@ async function fetchSuggestions(
   }
 }
 
+/**
+ * Reads usage the least visible way that works: straight from the worker with the session's
+ * cookies, then from a tab on the provider that is already open, and only for a refresh the
+ * person asked for (`quiet` false) by opening one in the background. Automatic refreshes run on
+ * every new tab, so they must never make a tab appear.
+ */
 async function readProviderUsage(
   providerId: string,
+  quiet = false,
 ): Promise<{ ok: true; usage: unknown } | { ok: false; reason: string }> {
   const provider = [CLAUDE, CHATGPT].find((p) => p.id === providerId)
   if (!provider) return { ok: false, reason: `Unknown provider "${providerId}".` }
@@ -153,7 +160,13 @@ async function readProviderUsage(
   })
   if (!hostAllowed) return { ok: false, reason: `Access to ${provider.host} has not been granted.` }
 
+  const direct = await provider.fetchInPage(new URL(provider.tabUrl).origin).catch(() => undefined)
+  if (direct && 'usage' in direct) return { ok: true, usage: direct.usage }
+
   const existing = (await chrome.tabs.query({ url: provider.origins[0] }))[0]
+  if (!existing && quiet) {
+    return { ok: false, reason: (direct && 'error' in direct && direct.error) || 'No usage data.' }
+  }
   const tab = existing ?? (await chrome.tabs.create({ url: provider.tabUrl, active: false }))
   const opened = !existing
 
@@ -163,6 +176,7 @@ async function readProviderUsage(
       target: { tabId: tab.id! },
       world: 'MAIN',
       func: provider.fetchInPage,
+      args: [''],
     })
     const parsed = result as { usage: unknown } | { error: string } | undefined
     if (!parsed || 'error' in parsed) {

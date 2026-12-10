@@ -10,7 +10,7 @@
 
 import type { PageResult, ProviderAdapter, ProviderSpend, ProviderWindow } from './types'
 
-async function fetchClaude(): Promise<PageResult> {
+async function fetchClaude(base: string): Promise<PageResult> {
   const num = (v: unknown): number | null =>
     typeof v === 'number' && Number.isFinite(v) ? v : null
   const str = (v: unknown): string | null => (typeof v === 'string' ? v : null)
@@ -37,7 +37,7 @@ async function fetchClaude(): Promise<PageResult> {
   try {
     const isJson = (r: Response) => (r.headers.get('content-type') ?? '').includes('json')
 
-    const orgRes = await fetch('/api/organizations', { credentials: 'include' })
+    const orgRes = await fetch(`${base}/api/organizations`, { credentials: 'include' })
     if (orgRes.status === 401 || orgRes.status === 403) return { error: 'Not signed in.' }
     if (!orgRes.ok) return { error: `Responded ${orgRes.status}.` }
     // A 200 that isn't JSON is the login page.
@@ -46,7 +46,7 @@ async function fetchClaude(): Promise<PageResult> {
     const orgId = orgs?.[0]?.uuid ?? orgs?.[0]?.id
     if (!orgId) return { error: 'No account found.' }
 
-    const usageRes = await fetch(`/api/organizations/${orgId}/usage`, {
+    const usageRes = await fetch(`${base}/api/organizations/${orgId}/usage`, {
       credentials: 'include',
     })
     if (!usageRes.ok) return { error: `Usage responded ${usageRes.status}.` }

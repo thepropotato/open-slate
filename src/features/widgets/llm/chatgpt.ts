@@ -7,7 +7,7 @@
 
 import type { PageResult, ProviderAdapter, ProviderWindow } from './types'
 
-async function fetchChatGPT(): Promise<PageResult> {
+async function fetchChatGPT(base: string): Promise<PageResult> {
   const num = (v: unknown): number | null =>
     typeof v === 'number' && Number.isFinite(v) ? v : null
   const asObj = (v: unknown): Record<string, unknown> | null =>
@@ -42,14 +42,14 @@ async function fetchChatGPT(): Promise<PageResult> {
     const isJson = (r: Response) => (r.headers.get('content-type') ?? '').includes('json')
 
     // Mint the bearer token. A signed-out session returns `{}` with a 200.
-    const sessionRes = await fetch('/api/auth/session', { credentials: 'include' })
+    const sessionRes = await fetch(`${base}/api/auth/session`, { credentials: 'include' })
     if (!sessionRes.ok) return { error: `Responded ${sessionRes.status}.` }
     if (!isJson(sessionRes)) return { error: 'Not signed in.' }
     const session = (await sessionRes.json()) as Record<string, unknown>
     const token = typeof session.accessToken === 'string' ? session.accessToken : null
     if (!token) return { error: 'Not signed in.' }
 
-    const usageRes = await fetch('/backend-api/wham/usage', {
+    const usageRes = await fetch(`${base}/backend-api/wham/usage`, {
       credentials: 'include',
       headers: { Authorization: `Bearer ${token}` },
     })
