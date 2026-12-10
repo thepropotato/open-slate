@@ -143,7 +143,7 @@ function Plate({
   )
 }
 
-function TileArtwork({ art, title }: { art: TileArt; title: string }) {
+export function TileArtwork({ art, title }: { art: TileArt; title: string }) {
   if (art.kind === 'folder') {
     return (
       <span className="tile__folder" aria-label={`${title}, ${art.count} items`}>

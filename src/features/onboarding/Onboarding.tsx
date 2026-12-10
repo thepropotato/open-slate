@@ -42,6 +42,22 @@ const STEPS = [
   },
 ] as const
 
+// The dashboard's dock and sidebar sit where the classic page's tiles and corner bar did.
+const DASHBOARD_STEPS = [
+  STEPS[0],
+  {
+    target: 'tiles',
+    title: 'Your sites, in the dock',
+    body: 'Your most visited sites, always at the foot of the page. All of them, with folders and pages, are under Sites.',
+  },
+  {
+    target: 'dock',
+    title: 'Everything is in the sidebar',
+    body: `Home, Sites, Stats and AI limits are one click away, or ${MOD} 1 to 4. Add, Arrange and Customise sit at the bottom.`,
+  },
+  STEPS[3],
+] as const
+
 /** What the new tab tells the checklist is happening, so it can tick items off. */
 export interface Signals {
   paletteOpen: boolean
@@ -151,8 +167,9 @@ function Tour() {
   const [box, setBox] = useState<Box | null>(null)
   const [cardHeight, setCardHeight] = useState(180)
   const card = useRef<HTMLDivElement>(null)
-  const step = STEPS[index]!
-  const last = index === STEPS.length - 1
+  const steps = useSettings().layout.shell === 'dashboard' ? DASHBOARD_STEPS : STEPS
+  const step = steps[index]!
+  const last = index === steps.length - 1
 
   const end = () => onboarding.start('checklist')
   const next = () => (last ? end() : setIndex(index + 1))
@@ -203,8 +220,8 @@ function Tour() {
         <h3 className="ob-title ob-title--sm">{step.title}</h3>
         <p className="ob-body">{step.body}</p>
         <div className="ob-actions ob-actions--tour">
-          <span className="ob-dots" aria-label={`Step ${index + 1} of ${STEPS.length}`}>
-            {STEPS.map((_, i) => (
+          <span className="ob-dots" aria-label={`Step ${index + 1} of ${steps.length}`}>
+            {steps.map((_, i) => (
               <i key={i} data-on={i === index} />
             ))}
           </span>

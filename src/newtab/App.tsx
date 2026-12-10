@@ -7,7 +7,8 @@ import { getWidget } from '@/core/widgets/registry'
 import { uid } from '@/core/util/id'
 import { useSettingsSync, useSyncOffer } from '@/core/settings/useSettingsSync'
 import { triggerAdd, type AddTab } from '@/core/events'
-import type { Pane } from '@/core/settings/schema'
+import type { DashboardView, Pane } from '@/core/settings/schema'
+import { VIEWS } from './dashboard/Sidebar'
 
 const CommandPalette = lazyChunk(() =>
   import('@/features/palette/CommandPalette').then((m) => ({ default: m.CommandPalette })),
@@ -79,6 +80,22 @@ function NewTab() {
   const [switched, setSwitched] = useState(false)
 
   const paletteEnabled = behavior.commandPalette
+  const dashboard = layout.shell === 'dashboard'
+
+  const selectView = useCallback(
+    (view: DashboardView) => {
+      update((current) => ({ ...current, layout: { ...current.layout, view } }))
+      contentRef.current?.scrollTo({ top: 0 })
+    },
+    [update],
+  )
+
+  const toggleSidebar = useCallback(() => {
+    update((current) => ({
+      ...current,
+      layout: { ...current.layout, sidebar: current.layout.sidebar === 'collapsed' ? 'expanded' : 'collapsed' },
+    }))
+  }, [update])
 
   // A band switched off does not get a tab.
   const panes = useMemo(
@@ -151,7 +168,13 @@ function NewTab() {
         setPaletteOpen((open) => !open)
       }
       // Keyed on `code` so the shortcut is the physical digit whatever the layout.
-      const digit = /^Digit([12])$/.exec(event.code)
+      const view = dashboard ? VIEWS.find((item) => event.code === `Digit${item.key}`) : undefined
+      if (view) {
+        event.preventDefault()
+        selectView(view.id)
+        return
+      }
+      const digit = dashboard ? null : /^Digit([12])$/.exec(event.code)
       if (digit) {
         const pane = panes[Number(digit[1]) - 1]
         if (!pane) return
@@ -161,7 +184,7 @@ function NewTab() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paletteEnabled, panes, showPane, arrange])
+  }, [paletteEnabled, panes, showPane, arrange, dashboard, selectView])
 
   useArrangeEscape(arrange.arranging, arrange.stop)
 
@@ -271,15 +294,27 @@ function NewTab() {
       contentRef={contentRef}
       onContextMenu={pageMenu.onContextMenu}
       drawerOpen={settingsOpen && drawerShown && !drawerClosing}
+      onSelectView={selectView}
+      onToggleSidebar={toggleSidebar}
+      actions={{
+        // Home is the widgets' view; everywhere else, adding means a site.
+        onAdd: () => triggerAdd(layout.view === 'home' ? 'widget' : 'tile'),
+        onArrange: arrange.arranging ? arrange.stop : arrange.start,
+        onSettings: () => openSettings(),
+        onWarm: () => SettingsOverlay.preload(),
+        onPalette: paletteEnabled ? () => setPaletteOpen(true) : undefined,
+        arranging: arrange.arranging,
+      }}
     >
-      <Dock
+      {/* The sidebar carries these in the dashboard. */}
+      {dashboard ? null : <Dock
         arranging={arrange.arranging}
         zen={appearance.zenMode}
         onAdd={() => triggerAdd(active === 'widgets' && layout.viewMode === 'tabs' ? 'widget' : 'tile')}
         onArrange={arrange.arranging ? arrange.stop : arrange.start}
         onSettings={() => openSettings()}
         onWarm={() => SettingsOverlay.preload()}
-      />
+      />}
       {arrange.arranging ? <ArrangeBanner onDone={arrange.stop} /> : null}
 
       {pageMenu.menu}

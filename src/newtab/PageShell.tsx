@@ -4,8 +4,10 @@ import { BackgroundLayer } from '@/features/background/BackgroundLayer'
 import { SearchBar } from '@/features/search/SearchBar'
 import { TileGrid } from '@/features/tiles/TileGrid'
 import { WidgetCanvas } from '@/features/widgets'
-import type { Pane } from '@/core/settings/schema'
+import type { DashboardView, Pane } from '@/core/settings/schema'
 import { PaneSwitch } from './PaneSwitch'
+import { DashboardShell } from './dashboard/DashboardShell'
+import type { ShellActions } from './dashboard/Sidebar'
 import './App.css'
 
 /**
@@ -13,15 +15,33 @@ import './App.css'
  * Mounted by both the new tab and the settings preview, so the two cannot drift.
  * Anything a picture of the page must not do (shortcuts, sync, clicks) is passed in.
  */
-export function PageShell({
-  active,
-  onSelectPane,
-  switched = false,
-  contentRef,
-  onContextMenu,
-  drawerOpen = false,
-  children,
-}: {
+export function PageShell(props: ShellProps & DashboardProps) {
+  const { layout } = useSettings()
+  if (layout.shell === 'dashboard') {
+    return (
+      <DashboardShell
+        contentRef={props.contentRef}
+        onContextMenu={props.onContextMenu}
+        drawerOpen={props.drawerOpen ?? false}
+        onSelectView={props.onSelectView}
+        onToggleSidebar={props.onToggleSidebar}
+        actions={props.actions}
+      >
+        {props.children}
+      </DashboardShell>
+    )
+  }
+  return <ClassicShell {...props} />
+}
+
+interface DashboardProps {
+  /** Omitted by the preview, like `onSelectPane`. */
+  onSelectView?: (view: DashboardView) => void
+  onToggleSidebar?: () => void
+  actions?: ShellActions
+}
+
+interface ShellProps {
   active: Pane
   /** Omitted by the preview, which takes the switch out of the tab order instead. */
   onSelectPane?: (pane: Pane) => void
@@ -33,7 +53,18 @@ export function PageShell({
   drawerOpen?: boolean
   /** Page-level chrome the new tab adds and the preview does not. */
   children?: ReactNode
-}) {
+}
+
+/** The single page of bands: search, tiles and widgets, scrolled or switched between. */
+function ClassicShell({
+  active,
+  onSelectPane,
+  switched = false,
+  contentRef,
+  onContextMenu,
+  drawerOpen = false,
+  children,
+}: ShellProps) {
   const { layout, widgets, tiles } = useSettings()
 
   const panes = derivePanes({ layout, widgets, tiles })

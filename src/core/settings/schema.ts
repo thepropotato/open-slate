@@ -210,6 +210,9 @@ export const Widgets = z.object({
 export const Pane = z.enum(['widgets', 'tiles'])
 export type Pane = z.infer<typeof Pane>
 
+export const DashboardView = z.enum(['home', 'sites', 'stats', 'ai'])
+export type DashboardView = z.infer<typeof DashboardView>
+
 export const Layout = z.object({
   // Which bands appear, and in what order. The shell always hoists search to the
   // top, so its position here only decides whether it appears at all.
@@ -223,6 +226,14 @@ export const Layout = z.object({
   defaultPane: z.enum(['last', 'widgets', 'tiles']).default('last'),
   // Written on every switch so `defaultPane: 'last'` has something to read.
   lastPane: Pane.default('widgets'),
+  // `dashboard` is the sidebar, views and dock; `classic` is the single page of bands above.
+  shell: z.enum(['dashboard', 'classic']).default('dashboard'),
+  // The dashboard view on screen, remembered so a new tab opens where the last one was left.
+  view: DashboardView.default('home'),
+  sidebar: z.enum(['expanded', 'collapsed']).default('expanded'),
+  dock: z.boolean().default(true),
+  // How many of the first page's tiles the dock carries; the rest are one click away in Sites.
+  dockCount: z.number().int().min(3).max(16).default(10),
 }).prefault({})
 
 export const Search = z.object({
