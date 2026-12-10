@@ -15,6 +15,14 @@ const migrations: Record<number, Migration> = {
   3: toSingleLayout,
   5: slideshowOnNewTabIsItsOwnSwitch,
   6: retireOldFonts,
+  7: turnOnSync,
+}
+
+// 7 -> 8: sync became on by default. Installs from before then stored it off without having
+// chosen to, and a device that never syncs is the one whose tiles a reinstall loses.
+function turnOnSync(raw: Record<string, unknown>): Record<string, unknown> {
+  const sync = (raw.sync ?? {}) as Record<string, unknown>
+  return { ...raw, sync: { ...sync, enabled: true, auto: true } }
 }
 
 // 6 -> 7: the font list was rebuilt around bundled faces. "Grotesk" already led with Inter, which

@@ -5,7 +5,7 @@ import { applySlate } from '@/core/settings/slateCode'
 import { getSceneCursor, listScenes, sceneFor, setSceneCursor } from '@/core/settings/scenes'
 import { getWidget } from '@/core/widgets/registry'
 import { uid } from '@/core/util/id'
-import { useSettingsSync } from '@/core/settings/useSettingsSync'
+import { useSettingsSync, useSyncOffer } from '@/core/settings/useSettingsSync'
 import { triggerAdd, type AddTab } from '@/core/events'
 import type { Pane } from '@/core/settings/schema'
 
@@ -17,6 +17,9 @@ const AddSheet = lazyChunk(() =>
 )
 const SettingsOverlay = lazyChunk(() =>
   import('@/features/settings-ui/SettingsOverlay').then((m) => ({ default: m.SettingsOverlay })),
+)
+const SyncRestore = lazyChunk(() =>
+  import('@/features/sync/SyncRestore').then((m) => ({ default: m.SyncRestore })),
 )
 const Onboarding = lazyChunk(() =>
   import('@/features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
@@ -50,6 +53,7 @@ function NewTab() {
   const { layout, appearance, behavior, widgets, tiles } = settings
   const { update } = useSettingsActions()
   useSettingsSync()
+  const syncOffer = useSyncOffer()
   const [deepLink] = useState(readDeepLink)
   const [paletteOpen, setPaletteOpen] = useState(deepLink.command === 'palette')
   const [settingsOpen, setSettingsOpen] = useState(deepLink.command === 'settings')
@@ -306,6 +310,13 @@ function NewTab() {
               onArrange: arrange.start,
             }}
           />
+        </Suspense>
+      ) : null}
+
+      {/* The welcome card carries its own copy of the offer. */}
+      {syncOffer && onboarding?.ready && onboarding.state?.stage !== 'welcome' ? (
+        <Suspense fallback={null}>
+          <SyncRestore />
         </Suspense>
       ) : null}
 

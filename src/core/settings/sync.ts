@@ -1,8 +1,9 @@
 import { isExtension, localStore } from '@/core/platform/browser'
-import { Settings, type Settings as SettingsType } from './schema'
+import { migrate } from './migrations'
+import { type Settings as SettingsType } from './schema'
 
 /**
- * Opt-in cross-device sync. `chrome.storage.sync` caps items at 8KB, the area at
+ * Cross-device sync, on by default. `chrome.storage.sync` caps items at 8KB, the area at
  * 100KB and writes at 1,800/hour, so the blob is trimmed of device-local media
  * references, chunked per section, and its bookkeeping kept in `local` to avoid a
  * write loop.
@@ -41,15 +42,28 @@ export interface SyncState {
   // Auto-pull refuses a remote copy older than this, so offline edits survive.
   lastLocalChangeAt: number
   lastError: string
+  /**
+   * Whether this device may push. A device that has not yet restored the synced copy, chosen to
+   * keep its own, or found the synced area empty would otherwise push its defaults over the
+   * slate a reinstall is meant to bring back.
+   */
+  adopted: boolean
 }
 
-export const readSyncState = async (): Promise<SyncState> =>
-  (await localStore.get<SyncState>(BOOKKEEPING_KEY)) ?? {
-    lastPushedAt: 0,
-    lastPulledAt: 0,
-    lastLocalChangeAt: 0,
-    lastError: '',
-  }
+const EMPTY_STATE: SyncState = {
+  lastPushedAt: 0,
+  lastPulledAt: 0,
+  lastLocalChangeAt: 0,
+  lastError: '',
+  adopted: false,
+}
+
+export async function readSyncState(): Promise<SyncState> {
+  const stored = await localStore.get<Partial<SyncState>>(BOOKKEEPING_KEY)
+  if (!stored) return EMPTY_STATE
+  // Records from before adoption existed: a device that has pushed was already the source.
+  return { ...EMPTY_STATE, ...stored, adopted: stored.adopted ?? (stored.lastPushedAt ?? 0) > 0 }
+}
 
 const writeSyncState = (state: SyncState) => localStore.set(BOOKKEEPING_KEY, state)
 
@@ -83,11 +97,21 @@ function trim(settings: SettingsType): Record<SyncedSection, unknown> {
   }
 }
 
-export async function pushSettings(settings: SettingsType): Promise<SyncState> {
+/** Lets this device push from now on. */
+export async function adopt(): Promise<void> {
+  await writeSyncState({ ...(await readSyncState()), adopted: true })
+}
+
+/**
+ * `force` is the person pressing "Send this device", which is itself a choice to make this
+ * device the source; automatic pushes wait until the device has been adopted.
+ */
+export async function pushSettings(settings: SettingsType, { force = false } = {}): Promise<SyncState> {
   const state = await readSyncState()
   if (!isExtension()) {
     return { ...state, lastError: 'Sync needs the extension environment.' }
   }
+  if (!state.adopted && !force) return state
 
   const sections = trim(settings)
   const payload: Record<string, string | SyncMeta> = {}
@@ -114,11 +138,15 @@ export async function pushSettings(settings: SettingsType): Promise<SyncState> {
   payload[META_KEY] = meta
 
   try {
-    // Clear first, or stale chunks from a larger previous push survive.
-    await chrome.storage.sync.clear()
+    // Write before removing what is stale, so the synced copy is never empty in between: a
+    // device that reads it mid-push still finds the previous one whole.
+    const before = Object.keys(await chrome.storage.sync.get(null))
     await chrome.storage.sync.set(payload)
+    const stale = before.filter((key) => key.startsWith('s:') && !(key in payload))
+    if (stale.length) await chrome.storage.sync.remove(stale)
     const next: SyncState = {
       ...state,
+      adopted: true,
       lastPushedAt: meta.at,
       lastLocalChangeAt: meta.at,
       lastError: skipped.length ? `Too large to sync: ${skipped.join(', ')}.` : '',
@@ -144,15 +172,39 @@ export interface PullResult {
   at: number
 }
 
+export interface RemoteSummary extends PullResult {
+  tiles: number
+  widgets: number
+}
+
+/** The synced copy without applying it or touching bookkeeping, for offering a restore. */
+export async function peekRemote(current: SettingsType): Promise<RemoteSummary | null> {
+  const result = await readRemote(current)
+  if (!result) return null
+  return {
+    ...result,
+    tiles: result.settings.tiles.items.length,
+    widgets: result.settings.widgets.instances.length,
+  }
+}
+
 /** Returns null when nothing has ever been pushed, or the copy is unreadable. */
 export async function pullSettings(current: SettingsType): Promise<PullResult | null> {
+  const result = await readRemote(current)
+  if (!result) return null
+  await writeSyncState({ ...(await readSyncState()), lastPulledAt: Date.now(), lastError: '' })
+  return result
+}
+
+async function readRemote(current: SettingsType): Promise<PullResult | null> {
   if (!isExtension()) return null
   try {
     const stored = await chrome.storage.sync.get(null)
     const meta = stored[META_KEY] as SyncMeta | undefined
     if (!meta?.chunks) return null
 
-    const merged: Record<string, unknown> = { version: current.version }
+    // Stamped with the pushing device's version, so an older device's copy is migrated.
+    const merged: Record<string, unknown> = { version: meta.version ?? current.version }
     for (const [section, count] of Object.entries(meta.chunks)) {
       let text = ''
       for (let i = 0; i < (count ?? 0); i += 1) text += (stored[`s:${section}:${i}`] as string) ?? ''
@@ -160,28 +212,20 @@ export async function pullSettings(current: SettingsType): Promise<PullResult | 
       merged[section] = JSON.parse(text)
     }
 
-    // Anything not pushed keeps this device's value; media references stay local.
-    const candidate: SettingsType = {
-      ...current,
-      ...(merged as Partial<SettingsType>),
+    // Anything not pushed keeps this device's value.
+    const remote = migrate({ ...current, ...merged })
+    // Media references stay local: the pushed copy had them stripped.
+    const settings: SettingsType = {
+      ...remote,
+      sync: current.sync,
       background: {
-        ...current.background,
-        ...((merged.background as SettingsType['background']) ?? {}),
+        ...remote.background,
         image: current.background.image,
         video: current.background.video,
-        slideshow: {
-          ...current.background.slideshow,
-          ...((merged.background as SettingsType['background'])?.slideshow ?? {}),
-          blobIds: current.background.slideshow.blobIds,
-        },
+        slideshow: { ...remote.background.slideshow, blobIds: current.background.slideshow.blobIds },
       },
     }
-
-    const parsed = Settings.safeParse(candidate)
-    if (!parsed.success) return null
-
-    await writeSyncState({ ...(await readSyncState()), lastPulledAt: Date.now(), lastError: '' })
-    return { settings: parsed.data, at: meta.at }
+    return { settings, at: meta.at }
   } catch {
     return null
   }
@@ -200,7 +244,8 @@ export function subscribeSync(fn: () => void): () => void {
 export async function clearSync(): Promise<void> {
   if (!isExtension()) return
   await chrome.storage.sync.clear()
-  await writeSyncState({ lastPushedAt: 0, lastPulledAt: 0, lastLocalChangeAt: 0, lastError: '' })
+  // Deleting the copy was this device's choice, so it stays free to push a new one.
+  await writeSyncState({ ...EMPTY_STATE, adopted: true })
 }
 
 const describe = (error: unknown): string =>

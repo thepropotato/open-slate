@@ -71,10 +71,14 @@
       <code>chrome.storage.local</code>.</li>
       <li>Wallpaper images and videos, and any custom tile images, are held in
       IndexedDB. They are never uploaded.</li>
-      <li>If you switch on Chrome's own settings sync, your preferences travel
-      through your Google account like any other Chrome setting. That is off
-      unless you enable it, per device, and it is handled by Chrome rather than
-      by us.</li>
+      <li>Your settings, tiles, widget layout, notes and tasks are also kept in
+      Chrome's own sync storage, so a reset or new computer signed in to the same
+      Chrome profile gets them back. They travel through your Google account like
+      any other Chrome setting, only if Chrome sync is on for your profile, and
+      Chrome handles it rather than us. Wallpapers and uploaded images are never
+      synced. You can turn this off in Settings, Backup.</li>
+      <li>If you turn stats on, the time you spend on each site, by day - see
+      below - in <code>chrome.storage.local</code>.</li>
     </ul>
     <p>You can export or erase everything at any time from the extension's
     settings, and uninstalling removes all of it.</p>

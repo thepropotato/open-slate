@@ -1,0 +1,45 @@
+.sync-restore {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-lg);
+  transform: translateX(-50%);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  width: min(560px, calc(100% - var(--space) * 2));
+  padding: var(--space) var(--space-lg);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+  font-family: var(--ui-font, var(--font));
+}
+
+/* Inside the welcome card it is the first thing to decide, so it sits in the flow. */
+.sync-restore--inline {
+  position: static;
+  transform: none;
+  width: auto;
+  margin-bottom: var(--space);
+  box-shadow: none;
+  border-color: var(--accent);
+}
+
+.sync-restore__text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sync-restore__text span {
+  color: var(--fg-muted);
+  font-size: var(--text-sm, 13px);
+}
+
+.sync-restore__actions {
+  display: flex;
+  gap: var(--space-xs);
+}

@@ -100,7 +100,8 @@ every open tab, and the last few saved versions can be restored. Full config exp
 and slate codes that carry the arrangement - neither carrying your content - a
 [gallery of slates other people have shared](https://openslate.byvenu.com/slates),
 a set of starter layouts, scenes (named layouts you can switch between or schedule),
-and opt-in sync across devices.
+and sync across devices through the Chrome profile, on by default, so a
+reinstall gets everything back.
 
 ## Two things worth knowing
 

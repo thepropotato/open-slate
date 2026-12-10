@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { SyncRestore } from '@/features/sync/SyncRestore'
 import { Icon } from '@/core/icons'
 import { Button } from '@/core/ui'
 import { triggerAdd } from '@/core/events'
@@ -83,6 +84,7 @@ function Welcome() {
   return (
     <div className="ob-welcome" role="dialog" aria-label="Welcome to Open Slate">
       <div className="ob-card ob-card--welcome">
+        <SyncRestore inline onRestored={() => onboarding.finish()} />
         <h2 className="ob-title">Welcome to Open Slate</h2>
         <p className="ob-body">A new tab you arrange yourself. Pick a starting look; you can change everything later.</p>
         <div className="ob-label">Look</div>

@@ -99,7 +99,8 @@ access to any site are requested the moment you add the widget that needs one,
 and declining leaves the rest working.
 
 Settings and tiles are stored locally. Wallpapers live in IndexedDB and are
-never uploaded. Sync is off unless you turn it on, per device.
+never uploaded. Tiles, widgets and settings sync through your Chrome profile
+so a new computer gets them back; turn that off in Settings, Backup.
 
 TWO THINGS WORTH KNOWING
 Chrome does not expose an installed theme's colours to extensions, only whether

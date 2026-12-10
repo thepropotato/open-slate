@@ -28,7 +28,7 @@ export function SyncPanel() {
   }
 
   const push = async () => {
-    const next = await pushSettings(settings)
+    const next = await pushSettings(settings, { force: true })
     setMessage(next.lastError || 'Sent to your other devices.')
     refresh()
   }
@@ -60,7 +60,7 @@ export function SyncPanel() {
 
       <Row
         title="Sync across devices"
-        help="Uses your Chrome profile's sync storage. Wallpapers and uploaded images stay on this device; they are far too large for it."
+        help="On by default. Your tiles, widgets, notes and settings are kept in your Chrome profile's sync storage, so signing in on a new or reset computer brings them back. Wallpapers and uploaded images stay on this device; they are far too large for it."
       >
         <Toggle
           value={settings.sync.enabled}

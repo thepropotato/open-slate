@@ -7,7 +7,7 @@ import { z } from 'zod'
  */
 
 export const SETTINGS_KEY = 'settings'
-export const SETTINGS_VERSION = 7
+export const SETTINGS_VERSION = 8
 
 const hex = z.string().regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/)
 const unit = z.number().min(0).max(1)
@@ -248,9 +248,10 @@ export const Behavior = z.object({
   timezone: z.string().default(''),
 }).prefault({})
 
-// Deliberately not itself synced: each device opts in for itself.
+// Deliberately not itself synced: turning it off on one device leaves the others alone.
 export const Sync = z.object({
-  enabled: z.boolean().default(false),
+  // On by default: a reinstall that loses every tile is the failure people notice.
+  enabled: z.boolean().default(true),
   // Push after a change, pull on load. Off means the buttons only.
   auto: z.boolean().default(true),
 }).prefault({})

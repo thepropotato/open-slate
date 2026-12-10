@@ -23,9 +23,8 @@ cross-window jump carry it, and grouping added a permission for little gain.
 
 ## Notes recorded during the build
 - Settings persist to `chrome.storage.local`, not `sync`: `sync` caps items at 8KB,
-  which a tile list plus grid layouts blows past. Cross-device sync is Phase 8 and
-  will push a trimmed subset. The store abstraction takes the area as a parameter,
-  so switching is a one-line change.
+  which a tile list plus grid layouts blows past. Cross-device sync pushes a trimmed,
+  chunked copy alongside it (below).
 - TypeScript is pinned to 5.9 - `typescript-eslint` does not yet support TS 7.
 - Simple Icons has dropped brands whose logo licence is not permissive (Amazon,
   LinkedIn, OpenAI, Prime Video, Hotstar among them). Those tiles - and every
