@@ -1506,6 +1506,28 @@ const truthy = (name, value) => check(name, Boolean(value), true)
   check('onboarding: all three is done', allDone(withTask(withTask(once, 'widget'), 'arrange')), true)
 }
 
+{
+  const { trackableHost, totals, formatDuration, daysBack, dayKey, daySeconds } = await load('core/stats/store.ts')
+  check('stats: www is folded', trackableHost('https://www.github.com/a/b?c=1'), 'github.com')
+  check('stats: only the host is kept', trackableHost('https://mail.google.com/mail/u/0/#inbox'), 'mail.google.com')
+  check('stats: extension pages are not sites', trackableHost('chrome-extension://abc/newtab.html'), null)
+  check('stats: browser pages are not sites', trackableHost('chrome://settings'), null)
+  check('stats: no url is nothing', trackableHost(undefined), null)
+  check('stats: seconds', formatDuration(42), '42 s')
+  check('stats: minutes', formatDuration(12 * 60 + 20), '12 min')
+  check('stats: hours and minutes', formatDuration(3 * 3600 + 12 * 60), '3 h 12 min')
+  check('stats: whole hours', formatDuration(7200), '2 h')
+  const merged = totals([
+    { seconds: { 'a.com': 60, 'b.com': 300 }, visits: { 'a.com': 2, 'b.com': 1 } },
+    { seconds: { 'a.com': 600 }, visits: { 'a.com': 1, 'c.com': 4 } },
+  ])
+  check('stats: totals sum across days, longest first', merged.map((site) => `${site.host}:${site.seconds}:${site.visits}`), ['a.com:660:3', 'b.com:300:1', 'c.com:0:4'])
+  check('stats: a day adds up', daySeconds({ seconds: { 'a.com': 5, 'b.com': 7 }, visits: {} }), 12)
+  const week = daysBack(7, new Date(2026, 0, 3))
+  check('stats: days run oldest to newest, across a year', [week[0], week[6]], ['2025-12-28', '2026-01-03'])
+  check('stats: day keys are local dates', dayKey(new Date(2026, 11, 31, 23, 59)), '2026-12-31')
+}
+
 /* ------------------------------------------------------------------ output */
 
 console.log(`${passed} checks passed, ${failures.length} failed`)

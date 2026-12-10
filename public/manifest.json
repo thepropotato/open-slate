@@ -45,7 +45,8 @@
     "history",
     "downloads",
     "tabs",
-    "scripting"
+    "scripting",
+    "idle"
   ],
   "optional_host_permissions": [
     "https://claude.ai/*",

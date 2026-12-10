@@ -93,6 +93,19 @@
     <p>That data is read to draw the page in front of you and nothing else. It is
     never transmitted, never aggregated, and no profile is built from it.</p>
 
+    <h2>Stats</h2>
+    <p>Stats are off until you turn them on in the Stats view, which asks Chrome
+    for the <code>tabs</code> and <code>idle</code> permissions. While they are
+    on, Open Slate notes which site is in the tab in front of you, and adds up the
+    seconds it stays there while you are at the keyboard or mouse. For each day it
+    keeps the site's name, such as <code>github.com</code>, with those seconds and
+    the number of times you came to it. It never keeps the page's address, its
+    title or anything on it.</p>
+    <p>This is the one record Open Slate builds from your browsing, and it exists
+    only to show it back to you. It stays on your device, is never transmitted,
+    and is deleted after 90 days. Turning stats off stops it; "Clear stats" in the
+    Stats view deletes all of it.</p>
+
     <h2>The toolbar button</h2>
     <p>Clicking the toolbar button lets Open Slate read the address and title of
     the current tab, using the <code>activeTab</code> permission, so it can add

@@ -42,10 +42,11 @@ adds the widget that needs them. Declining leaves the rest of the page working.
 | Permission | Requested by |
 | --- | --- |
 | `sessions` | The "Recently closed" widget, to reopen a closed tab with its history intact. |
-| `tabs` | The "Open tabs" widget and the command palette, to list and switch to open tabs. |
+| `tabs` | The "Open tabs" widget and the command palette, to list and switch to open tabs; and Stats, to read the host of the focused tab while stats are on. |
 | `bookmarks` | The bookmarks widget and palette results. |
 | `history` | The history widget and palette results. |
 | `downloads` | The downloads widget. |
+| `idle` | Stats and the screen time widget, requested together with `tabs` when the user turns stats on. Time on a site stops counting while the user is away from the keyboard and mouse, so the figures are time spent rather than time a tab was left open. |
 | `scripting` | The Claude and ChatGPT usage widgets, to run one read on the provider's own page. See below. |
 | `https://*.open-meteo.com/*` | The weather widget's forecast and place search. Open-Meteo needs no account or API key. |
 | `https://get.geojs.io/*`, `https://ipwho.is/*` | A one-off, city-level location lookup so the weather widget can place itself without a permission prompt. Two providers because either free service may rate-limit. Requested together with Open-Meteo, and never called again once a place is set. |
@@ -57,6 +58,23 @@ adds the widget that needs them. Declining leaves the rest of the page working.
 | `https://i.scdn.co/*` | Album art for the Spotify widget, served from Spotify's image CDN. |
 | `https://*/*` | Required so the feeds widget can request access to **one origin at a time**, chosen by the user. See below. |
 | `https://duckduckgo.com/*`, `https://www.bing.com/*`, `https://search.brave.com/*`, `https://ac.ecosia.org/*`, `https://www.startpage.com/*`, `https://en.wikipedia.org/*`, `https://completion.amazon.com/*` | Search completions from an engine other than Google, requested the first time the user selects that engine. Declining leaves that engine working with local suggestions alone. See below. |
+
+### On stats
+
+Stats show the user how long they spend on each site: today, this week and this
+month, and a screen time widget on the new tab. Nothing is tracked until the
+user turns stats on in the Stats view, which requests `tabs` and `idle` together
+in one prompt; declining leaves everything else working.
+
+While stats are on, the service worker listens for tab switches, navigations in
+the active tab, window focus and idle state, and adds the seconds a site's tab
+spent in front of an active user to that day's total. What is stored is the
+site's host and two numbers per day - seconds and the number of times it came to
+the front - in `chrome.storage.local`. Never the path, the title, or anything on
+the page; no content script runs. Days older than 90 are deleted as new ones are
+written. Turning stats off stops the listeners from recording; "Clear stats"
+deletes every stored day. Nothing is transmitted anywhere. See
+`src/background/tracker.ts` and `src/core/stats/`.
 
 ### On geolocation
 

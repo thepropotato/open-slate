@@ -6,8 +6,11 @@
 import { CHATGPT } from '@/features/widgets/llm/chatgpt'
 import { CLAUDE } from '@/features/widgets/llm/claude'
 import { nextSlide } from '@/features/background/slideshow'
+import { flushTracker, isFlushAlarm, registerTracker, syncTracker } from './tracker'
 
 const SLIDESHOW_ALARM = 'wallpaper-slideshow'
+
+registerTracker()
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === 'install') {
@@ -19,9 +22,13 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     await chrome.tabs.create({ url: chrome.runtime.getURL('newtab.html') })
   }
   await syncSlideshowAlarm()
+  await syncTracker()
 })
 
-chrome.runtime.onStartup.addListener(() => void syncSlideshowAlarm())
+chrome.runtime.onStartup.addListener(() => {
+  void syncSlideshowAlarm()
+  void syncTracker()
+})
 
 // The page writes settings; the worker only reacts to them.
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -30,6 +37,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === SLIDESHOW_ALARM) void advanceSlideshow()
+  if (isFlushAlarm(alarm.name)) void flushTracker()
 })
 
 interface SlideshowSettings {

@@ -118,6 +118,7 @@ export function faviconUrl(pageUrl: string, size = 64): string {
 }
 
 export type OptionalPermission =
+  | 'idle'
   | 'sessions'
   | 'bookmarks'
   | 'history'
