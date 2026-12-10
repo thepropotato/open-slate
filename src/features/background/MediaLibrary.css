@@ -199,7 +199,6 @@
   color: #fff;
   background: rgb(0 0 0 / 65%);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgb(255 255 255 / 15%);
   pointer-events: none;
 }
@@ -220,7 +219,6 @@
   color: var(--fg);
   background: rgb(var(--surface-base) / 82%);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
   box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
   pointer-events: none;
@@ -259,7 +257,6 @@
   color: var(--fg);
   background: rgb(var(--surface-base) / 85%);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
   opacity: 0;
   transform: translateY(3px);
@@ -286,7 +283,6 @@
   color: var(--fg-muted);
   background: rgb(var(--surface-base) / 78%);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
   opacity: 0;
   transform: scale(0.9);

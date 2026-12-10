@@ -7,7 +7,7 @@ export function WidgetFrame({
   surface,
   children,
 }: {
-  surface: 'glass' | 'solid' | 'outline' | 'none'
+  surface: 'glass' | 'liquid' | 'solid' | 'outline' | 'none'
   children: ReactNode
 }) {
   return (

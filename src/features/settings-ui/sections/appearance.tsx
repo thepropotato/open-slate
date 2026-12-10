@@ -67,6 +67,7 @@ export const appearanceSection: Section = {
             kind: 'segmented',
             options: [
               { value: 'glass', label: 'Glass' },
+              { value: 'liquid', label: 'Liquid' },
               { value: 'solid', label: 'Solid' },
               { value: 'outline', label: 'Outline' },
               { value: 'none', label: 'None' },
@@ -83,7 +84,7 @@ export const appearanceSection: Section = {
           path: 'appearance.surfaceBlur',
           label: 'Backdrop blur',
           control: { kind: 'slider', min: 0, max: 40, unit: 'px' },
-          when: (s) => s.appearance.surface === 'glass',
+          when: (s) => s.appearance.surface === 'glass' || s.appearance.surface === 'liquid',
         },
         {
           path: 'appearance.shadow',

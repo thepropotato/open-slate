@@ -1528,6 +1528,43 @@ const truthy = (name, value) => check(name, Boolean(value), true)
   check('stats: day keys are local dates', dayKey(new Date(2026, 11, 31, 23, 59)), '2026-12-31')
 }
 
+/* ------------------------------------------------------------------ dock */
+
+{
+  const { Settings, Tile } = await load('core/settings/schema.ts')
+  const { dockPinned, toggleDockPin, isDocked } = await load('features/tiles/dock.ts')
+  const base = Settings.parse({})
+  base.tiles.items = ['a', 'b', 'c', 'd', 'e'].map((id) => Tile.parse({ id, url: `https://${id}.com/` }))
+  base.layout.dockCount = 3
+  const ids = (settings) => dockPinned(settings).map((tile) => tile.id)
+  check('dock: before any choice it shows the first tiles, up to the count', ids(base), ['a', 'b', 'c'])
+  const pinned = toggleDockPin(base, 'e')
+  check('dock: the first pin keeps what was showing and adds to it', ids(pinned), ['a', 'b', 'c', 'e'])
+  const unpinned = toggleDockPin(base, 'b')
+  check('dock: the first unpin removes only that one', ids(unpinned), ['a', 'c'])
+  let emptied = base
+  for (const id of ['a', 'b', 'c']) emptied = toggleDockPin(emptied, id)
+  check('dock: unpinning everything leaves it empty, not back to the first tiles', ids(emptied), [])
+  const deleted = { ...pinned, tiles: { ...pinned.tiles, items: pinned.tiles.items.filter((tile) => tile.id !== 'a') } }
+  check('dock: a deleted tile drops out of the pins', ids(deleted), ['b', 'c', 'e'])
+  check('dock: isDocked follows the pins', [isDocked(pinned, 'e'), isDocked(pinned, 'd')], [true, false])
+}
+
+/* ------------------------------------------------------------------ styles */
+
+{
+  // The minifier folds a `-webkit-backdrop-filter` and `backdrop-filter` pair into the prefixed
+  // one alone, which Chrome ignores: every glass surface shipped with no blur until this was found.
+  const { readdirSync, readFileSync } = await import('node:fs')
+  const { join } = await import('node:path')
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? walk(join(dir, entry.name)) : entry.name.endsWith('.css') ? [join(dir, entry.name)] : [],
+    )
+  const prefixed = walk('src').filter((file) => readFileSync(file, 'utf8').includes('-webkit-backdrop-filter'))
+  check('styles: no -webkit-backdrop-filter, which hides the real one from Chrome', prefixed, [])
+}
+
 /* ------------------------------------------------------------------ output */
 
 console.log(`${passed} checks passed, ${failures.length} failed`)

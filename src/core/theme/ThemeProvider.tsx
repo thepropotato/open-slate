@@ -5,6 +5,7 @@ import './fontFaces.css'
 import { googleFontName } from './fonts'
 import { loadGoogleFont } from './googleFonts'
 import { accentStore } from './accentStore'
+import { LiquidFilter } from './LiquidFilter'
 import type { Palette } from './presets'
 import {
   resolveAccent,
@@ -66,7 +67,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [palette, accent, appearance, mode])
 
-  return <>{children}</>
+  return (
+    <>
+      {/* Always present: a single widget can be Liquid while the rest of the page is not. */}
+      <LiquidFilter />
+      {children}
+    </>
+  )
 }
 
 /**
@@ -101,6 +108,9 @@ export function ThemeScope({
       data-shadow={flags.shadow}
       data-zen={flags.zen}
     >
+      {/* A scope can sit on a page without a ThemeProvider (the slate preview page). An id
+          repeated in the settings preview is harmless: both copies are the same filter. */}
+      <LiquidFilter />
       {children}
     </div>
   )

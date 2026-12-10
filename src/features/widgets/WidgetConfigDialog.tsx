@@ -67,6 +67,7 @@ export function WidgetConfigDialog({
             options={[
               { value: 'inherit', label: 'Inherit' },
               { value: 'glass', label: 'Glass' },
+              { value: 'liquid', label: 'Liquid' },
               { value: 'solid', label: 'Solid' },
               { value: 'outline', label: 'Outline' },
               { value: 'none', label: 'None' },

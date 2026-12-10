@@ -85,6 +85,16 @@
   }
 }
 
+/* Glass dims what is behind it in dark mode and lifts it in light mode, so a bright patch of
+   wallpaper behind a widget (a sun, a sky) cannot wash out the text on it. */
+[data-mode='dark'] {
+  --surface-lift: 0.74;
+}
+
+[data-mode='light'] {
+  --surface-lift: 1.24;
+}
+
 /* An explicit choice must beat the media query above. */
 :root[data-mode='dark'] {
   color-scheme: dark;
@@ -178,26 +188,40 @@ video {
   background: linear-gradient(rgb(var(--surface-tint) / 5%), rgb(var(--surface-tint) / 5%)), var(--surface);
   border: var(--surface-border);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(var(--surface-blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(160%);
+  backdrop-filter: blur(var(--surface-blur)) saturate(160%) brightness(var(--surface-lift, 1));
 }
 
 [data-surface='glass'] .surface {
-  backdrop-filter: blur(var(--surface-blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(160%);
+  backdrop-filter: blur(var(--surface-blur)) saturate(160%) brightness(var(--surface-lift, 1));
+}
+
+[data-surface='liquid'] .surface {
+  /* Clear rather than frosted: a light blur, then the lens in LiquidFilter bends the wallpaper
+     outward toward the rim. The fill is thin so the bending shows; the highlights along the
+     top-left and the darker lower-right edge give the pane its thickness. */
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 14%), transparent 55%),
+    rgb(var(--surface-base) / calc(var(--surface-opacity) * 0.3));
+  border: 1px solid rgb(255 255 255 / 22%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 55%),
+    inset 1.5px 0 0 rgb(255 255 255 / 22%),
+    inset 0 -1.5px 0 rgb(0 0 0 / 12%),
+    inset -1px 0 0 rgb(0 0 0 / 8%),
+    inset 0 0 18px rgb(255 255 255 / 9%),
+    var(--shadow);
+  backdrop-filter: blur(calc(var(--surface-blur) / 6)) url(#os-liquid) saturate(170%) brightness(var(--surface-lift, 1));
 }
 
 [data-surface='solid'] .surface {
   background: var(--bg-elevated);
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 [data-surface='outline'] .surface {
   background: rgb(var(--surface-base) / 15%);
   box-shadow: none;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px) brightness(var(--surface-lift, 1));
 }
 
 [data-surface='none'] .surface {
@@ -205,7 +229,6 @@ video {
   border: 0;
   box-shadow: none;
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 /* Per-element overrides. Same specificity as the ancestor rules, so must stay after them. */
@@ -213,8 +236,25 @@ video {
   background: linear-gradient(rgb(var(--surface-tint) / 5%), rgb(var(--surface-tint) / 5%)), var(--surface);
   border: var(--surface-border);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(var(--surface-blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(160%);
+  backdrop-filter: blur(var(--surface-blur)) saturate(160%) brightness(var(--surface-lift, 1));
+}
+
+.surface[data-scope='liquid'] {
+  /* Clear rather than frosted: a light blur, then the lens in LiquidFilter bends the wallpaper
+     outward toward the rim. The fill is thin so the bending shows; the highlights along the
+     top-left and the darker lower-right edge give the pane its thickness. */
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 14%), transparent 55%),
+    rgb(var(--surface-base) / calc(var(--surface-opacity) * 0.3));
+  border: 1px solid rgb(255 255 255 / 22%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 55%),
+    inset 1.5px 0 0 rgb(255 255 255 / 22%),
+    inset 0 -1.5px 0 rgb(0 0 0 / 12%),
+    inset -1px 0 0 rgb(0 0 0 / 8%),
+    inset 0 0 18px rgb(255 255 255 / 9%),
+    var(--shadow);
+  backdrop-filter: blur(calc(var(--surface-blur) / 6)) url(#os-liquid) saturate(170%) brightness(var(--surface-lift, 1));
 }
 
 .surface[data-scope='solid'] {
@@ -222,15 +262,13 @@ video {
   border: var(--surface-border);
   box-shadow: var(--shadow);
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 .surface[data-scope='outline'] {
   background: rgb(var(--surface-base) / 15%);
   border: var(--surface-border);
   box-shadow: none;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px) brightness(var(--surface-lift, 1));
 }
 
 .surface[data-scope='none'] {
@@ -238,7 +276,6 @@ video {
   border: 0;
   box-shadow: none;
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 /* `overflow-x` must be stated: the spec promotes a `visible` axis to `auto` beside an `auto` one. */
