@@ -295,9 +295,19 @@ export function Button({
       disabled={disabled}
       title={title}
       aria-label={!children ? title : undefined}
+      // A label cut short by its ellipsis shows in full on hover; one that fits gets no tooltip.
+      onPointerEnter={(event) => {
+        const button = event.currentTarget
+        const label = button.querySelector<HTMLElement>('.ctl-btn__label')
+        if (!label) return
+        const cut = label.scrollWidth > label.clientWidth
+        if (cut) button.title = label.textContent ?? ''
+        else if (title) button.title = title
+        else button.removeAttribute('title')
+      }}
     >
       {icon ? <Icon name={icon} /> : null}
-      {children}
+      {children ? <span className="ctl-btn__label">{children}</span> : null}
     </button>
   )
 }

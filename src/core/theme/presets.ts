@@ -1,4 +1,4 @@
-import { ensureContrast } from './color'
+import { ensureContrast, readableOn } from './color'
 
 /**
  * Colour presets, each with a light and a dark palette for `auto` mode. Chrome
@@ -22,11 +22,19 @@ export interface Palette {
 }
 
 // Secondary and tertiary text are raised to readable contrast on each palette's own background.
-const readable = (palette: Palette): Palette => ({
-  ...palette,
-  fgMuted: ensureContrast(palette.fgMuted, palette.bg, 7),
-  fgSubtle: ensureContrast(palette.fgSubtle, palette.bg, 4.6),
-})
+// The margins are generous because that text mostly sits on glass over a wallpaper, never on
+// the plain background these are measured against: what passes there with nothing to spare
+// fades once a bright patch of wallpaper shows through.
+// Light themes need the most: their glass is pale, and a wallpaper behind it pulls it toward a
+// mid tone that light grey text cannot stand out from.
+const readable = (palette: Palette): Palette => {
+  const light = readableOn(palette.bg) !== '#ffffff'
+  return {
+    ...palette,
+    fgMuted: ensureContrast(palette.fgMuted, palette.bg, light ? 10 : 8.5),
+    fgSubtle: ensureContrast(palette.fgSubtle, palette.bg, light ? 7.5 : 6),
+  }
+}
 
 export interface ThemePreset {
   id: string

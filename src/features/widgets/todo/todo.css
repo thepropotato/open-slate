@@ -272,7 +272,7 @@
 }
 
 .todo__list > li[data-done='true'] .todo__meta {
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 .todo__chip {

@@ -279,6 +279,14 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
+  /* A label never wraps: with too little room it ends in an ellipsis, and hovering shows it
+     whole (see Button), rather than the button growing into a tall stack of broken words.
+     Beside a field the field gives way first, so the ellipsis only appears when the label is
+     longer than the whole row. */
+  flex-shrink: 0;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
   padding: 7px 13px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
@@ -292,6 +300,16 @@
               transform var(--dur-fast) var(--ease),
               box-shadow var(--dur-fast) var(--ease),
               filter var(--dur-fast) var(--ease);
+}
+
+.ctl-btn__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-btn > svg {
+  flex: none;
 }
 
 .ctl-btn:hover:not([disabled]) {

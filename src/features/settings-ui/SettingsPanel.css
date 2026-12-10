@@ -266,6 +266,11 @@
   justify-content: space-between;
 }
 
+/* Lines the close glyph up with the padding, as the title is on the left. */
+.drawer__title > button:last-child {
+  margin-inline-end: -11px;
+}
+
 .drawer__title h1 {
   font-size: var(--text-lg);
   font-weight: 650;

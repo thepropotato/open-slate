@@ -307,7 +307,6 @@ a.spotify__title:hover {
 
 .spotify__of {
   color: var(--fg-subtle);
-  opacity: 0.7;
 }
 
 .spotify__controls {

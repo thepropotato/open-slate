@@ -11,6 +11,18 @@
   align-items: center;
 }
 
+/* The field takes the room; the button keeps its label on one line rather than wrapping
+   into a tall, narrow block beside it. */
+.scenes__add > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.scenes__add > button {
+  flex: none;
+  white-space: nowrap;
+}
+
 .scenes__empty,
 .scenes__note {
   color: var(--fg-muted);

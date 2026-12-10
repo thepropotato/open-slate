@@ -35,6 +35,9 @@
 
 .modal__close {
   --icon-btn: 28px;
+  /* The hit area is wider than the glyph; pulling it out by the difference lines the glyph up
+     with the header's padding, the same distance from the edge as the title on the other side. */
+  margin-inline-end: calc((var(--icon-btn) - 14px) / -2);
   color: var(--fg-subtle);
   border-radius: var(--radius-sm);
   cursor: pointer;
