@@ -291,10 +291,32 @@ body {
   text-decoration: underline;
 }
 
-.pop__foot kbd {
-  padding: 1px 5px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font: 10px ui-monospace, monospace;
+.pop__shortcut {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
   color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.keys {
+  display: inline-flex;
+  gap: 3px;
+}
+
+/* Keycaps in the interface font at text size: the glyphs for Shift and Command blur at 10px. */
+.pop__foot kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: rgb(var(--surface-tint) / 8%);
+  color: var(--fg);
+  font: 600 12px/1 var(--ui-font);
 }

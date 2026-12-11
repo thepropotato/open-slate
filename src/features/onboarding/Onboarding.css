@@ -41,6 +41,8 @@
 
 .ob-card--welcome {
   width: min(520px, 100%);
+  max-height: min(84vh, 760px);
+  overflow-y: auto;
   animation: ob-rise var(--dur-slow, 300ms) var(--ease) both;
 }
 

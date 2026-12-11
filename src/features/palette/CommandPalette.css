@@ -4,16 +4,19 @@
   z-index: var(--z-modal);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: 12vh var(--space) var(--space);
+  align-items: center;
+  padding: var(--space-lg) var(--space);
   background: rgb(0 0 0 / 45%);
   backdrop-filter: blur(3px);
   animation: palette-scrim var(--dur) var(--ease);
 }
 
+/* Centred like every other modal, at one height whatever the results: a box sized to them would
+   resize, and so move the field you are typing in, on nearly every keystroke. */
 .palette {
   width: min(660px, 100%);
-  max-height: 62vh;
+  height: min(560px, 72vh);
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -56,6 +59,7 @@
 }
 
 .palette__list {
+  flex: 1;
   padding: var(--space-xs);
   min-height: 0;
 }

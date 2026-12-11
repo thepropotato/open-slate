@@ -157,8 +157,10 @@ export function PopupApp() {
                   void add()
                 }}
               >
+                {/* Focused on open, so the shortcut and then Enter adds the page without the mouse. */}
                 <input
                   className="pop__input"
+                  autoFocus
                   value={title}
                   onChange={(event) => setName(event.target.value)}
                   aria-label="Tile name"
@@ -291,8 +293,36 @@ function Shortcut() {
     )
   }
   return (
-    <span>
-      <kbd>{keys}</kbd> adds this page
+    <span className="pop__shortcut">
+      Add any site: <Keys shortcut={keys} /> then <kbd>Enter</kbd>
+    </span>
+  )
+}
+
+// The symbols Chrome prints on a Mac for Control, Option, Shift and Command, by code point.
+const MAC_MODIFIERS = new Map(
+  ([[0x2303, 'Control'], [0x2325, 'Option'], [0x21e7, 'Shift'], [0x2318, 'Command']] as const).map(
+    ([code, name]) => [String.fromCodePoint(code), name],
+  ),
+)
+
+/**
+ * One keycap per key. Chrome gives "Alt+Shift+S" elsewhere but runs the Mac symbols for Shift,
+ * Command and S together, which in a single small box read as a smudge.
+ */
+function Keys({ shortcut }: { shortcut: string }) {
+  let keys: string[]
+  if (shortcut.includes('+')) keys = shortcut.split('+')
+  else {
+    const chars = [...shortcut]
+    const mods = chars.findIndex((char) => !MAC_MODIFIERS.has(char))
+    keys = mods === -1 ? chars : [...chars.slice(0, mods), chars.slice(mods).join('')]
+  }
+  return (
+    <span className="keys" title={keys.map((key) => MAC_MODIFIERS.get(key) ?? key).join(' + ')}>
+      {keys.map((key, i) => (
+        <kbd key={i}>{key}</kbd>
+      ))}
     </span>
   )
 }

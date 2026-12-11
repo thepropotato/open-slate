@@ -11,6 +11,10 @@ so it is written for the people who use the extension rather than for the diff.
 
 - In Stats, each top site's bar now sits beside its name, all starting at the same point, rather
   than as a thin line under the row.
+- The command palette opens in the middle of the screen like every other window, and keeps one
+  height while you type, so the list changes without the box moving.
+- The toolbar popup shows its shortcut as clear, separate keys, and the name field is ready when it
+  opens: the shortcut and then Enter adds the page you are on.
 
 ### Fixed
 
