@@ -79,7 +79,7 @@ function DockRow({ items, pinned, onAllSites, onChooseSites }: DockProps & { ite
       const choose: MenuItem = {
         id: 'choose',
         label: 'Choose dock sites',
-        icon: 'sliders',
+        icon: 'list',
         separatorBefore: Boolean(shown),
         onSelect: onChooseSites,
       }

@@ -5,7 +5,7 @@ import type { Section } from '../types'
 export const appearanceSection: Section = {
   id: 'appearance',
   label: 'Appearance',
-  icon: 'palette',
+  icon: 'brush',
   groups: [
     {
       id: 'theme',

@@ -214,12 +214,12 @@ function NewTab() {
   const pageItems = useCallback<PageMenuItems>(
     ({ pageId = '' } = {}) => [
       { id: 'add-tile', label: 'Add a tile', icon: 'add', onSelect: () => triggerAdd('tile', pageId) },
-      { id: 'add-widget', label: 'Add a widget', icon: 'layers', onSelect: () => triggerAdd('widget') },
-      { id: 'add-folder', label: 'New folder', icon: 'folder', onSelect: () => triggerAdd('folder', pageId) },
+      { id: 'add-widget', label: 'Add a widget', icon: 'addWidget', onSelect: () => triggerAdd('widget') },
+      { id: 'add-folder', label: 'New folder', icon: 'addFolder', onSelect: () => triggerAdd('folder', pageId) },
       {
         id: 'arrange',
         label: arrange.arranging ? 'Done arranging' : 'Arrange the page',
-        icon: arrange.arranging ? 'check' : 'move',
+        icon: arrange.arranging ? 'check' : 'arrange',
         separatorBefore: true,
         onSelect: arrange.arranging ? arrange.stop : arrange.start,
       },

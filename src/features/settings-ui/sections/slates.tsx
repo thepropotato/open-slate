@@ -14,7 +14,7 @@ import type { Section } from '../types'
 export const slatesSection: Section = {
   id: 'slates',
   label: 'Slates',
-  icon: 'magic',
+  icon: 'slates',
   groups: [
     {
       id: 'slates',

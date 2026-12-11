@@ -23,7 +23,7 @@ import { useGridArrows } from './useGridArrows'
 import { useContextMenu } from '@/features/menu/useContextMenu'
 import { useArrange } from '@/features/menu/ArrangeContext'
 import type { MenuItem } from '@/features/menu/ContextMenu'
-import { usePageMenu, withPageItems } from '@/features/menu/PageMenu'
+import { scopedItems, usePageMenu } from '@/features/menu/PageMenu'
 import './tiles.css'
 
 // Lazy: the editor carries the brand picker and the media store.
@@ -176,8 +176,8 @@ export function TileGrid() {
             },
           ]
 
-      // The page's own actions follow, so this menu matches one on empty space.
-      return withPageItems(forTile, pageItems({ pageId }))
+      // On empty space, the page's actions instead.
+      return scopedItems(forTile, pageItems({ pageId }))
     },
     [items, remove, pageId, layout.dockSites, settings, update, pageItems],
   )

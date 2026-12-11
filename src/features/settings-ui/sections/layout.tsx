@@ -4,7 +4,7 @@ import { BandOrder } from '../BandOrder'
 export const layoutSection: Section = {
   id: 'layout',
   label: 'Layout',
-  icon: 'layout',
+  icon: 'columns',
   groups: [
     {
       id: 'view',

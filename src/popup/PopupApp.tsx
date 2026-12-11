@@ -114,9 +114,6 @@ export function PopupApp() {
           <strong>Open Slate</strong>
           <span>Add this page, or jump to anything</span>
         </div>
-        <button type="button" className="pop__gear" title="Customise" aria-label="Customise" onClick={() => void runAction('customise')}>
-          <Icon name="settings" />
-        </button>
       </header>
 
       <section className="pop__section" aria-labelledby="pop-add">

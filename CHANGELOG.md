@@ -16,6 +16,14 @@ so it is written for the people who use the extension rather than for the diff.
   height while you type, so the list changes without the box moving.
 - The toolbar popup shows its shortcut as clear, separate keys, and the name field is ready when it
   opens: the shortcut and then Enter adds the page you are on.
+- Right-clicking a tile or a widget shows only what you can do to it. The page's own actions,
+  such as Add, Arrange and Customise, are on a right-click in empty space.
+- No two buttons share an icon. Arrange is an open hand, so it no longer looks like Add beside it,
+  and a widget's Configure uses sliders instead of the Customise cog. Removing a widget while
+  arranging shows the same bin as everywhere else.
+- The dock's buttons sit evenly inside it, with corners that follow the dock's own.
+- The tab is called New Tab, as Chrome's own is, so it no longer looks like a website you opened.
+- The toolbar popup loses the cog in its header, which did the same as Customise below it.
 
 ### Fixed
 

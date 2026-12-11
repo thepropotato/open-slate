@@ -257,7 +257,7 @@ function TodoWidget({ config, setConfig, size }: WidgetProps<TodoConfig>) {
                       aria-expanded={open}
                       aria-label={`Edit details for ${item.text}`}
                     >
-                      <Icon name="sliders" />
+                      <Icon name="edit" />
                     </button>
                   ) : null}
 

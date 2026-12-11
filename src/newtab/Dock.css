@@ -11,11 +11,15 @@
   display: flex;
   /* Items grow up out of the shelf, which keeps its height: only its width follows them. */
   align-items: flex-end;
-  height: 54px;
+  /* Sized from the items, so the padding is the same on every side and the corners are concentric:
+     the shelf's radius is an item's plus the padding and border between them. */
+  --dock-item: 40px;
+  --dock-pad: 6px;
+  height: calc(var(--dock-item) + var(--dock-pad) * 2 + 2px);
   gap: 5px;
   max-width: calc(100vw - 32px);
-  padding: 7px;
-  border-radius: 20px;
+  padding: var(--dock-pad);
+  border-radius: calc(var(--dock-item) * 0.27 + var(--dock-pad) + 1px);
   background: rgb(var(--surface-base) / 62%);
   border: 1px solid var(--line);
   backdrop-filter: blur(22px) saturate(170%);

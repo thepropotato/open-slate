@@ -3,7 +3,7 @@ import type { Section } from '../types'
 export const widgetsSection: Section = {
   id: 'widgets',
   label: 'Widgets',
-  icon: 'layout',
+  icon: 'layers',
   groups: [
     {
       id: 'general',

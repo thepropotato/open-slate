@@ -25,7 +25,7 @@ import {
 import type { AnyWidgetDefinition } from '@/core/widgets/types'
 import { setPath } from '@/core/util/path'
 import { useContextMenu } from '@/features/menu/useContextMenu'
-import { usePageMenu, withPageItems } from '@/features/menu/PageMenu'
+import { scopedItems, usePageMenu } from '@/features/menu/PageMenu'
 import { useArrange } from '@/features/menu/ArrangeContext'
 import type { MenuItem } from '@/features/menu/ContextMenu'
 import { WidgetFrame } from './WidgetFrame'
@@ -209,7 +209,7 @@ export function WidgetCanvas() {
             {
               id: 'configure',
               label: 'Configure',
-              icon: 'settings',
+              icon: 'sliders',
               onSelect: () => setConfiguring(id),
             },
             {
@@ -222,8 +222,8 @@ export function WidgetCanvas() {
           ]
         : []
 
-      // The page's own actions follow, so this menu matches one on empty space.
-      return withPageItems(forWidget, pageItems())
+      // On empty space, the page's actions instead.
+      return scopedItems(forWidget, pageItems())
     },
     [removeWidget, pageItems],
   )
@@ -319,10 +319,10 @@ export function WidgetCanvas() {
             {arrange.arranging ? (
               <span className="wtools">
                 <button type="button" title="Configure" aria-label="Configure" onClick={() => setConfiguring(instance.id)}>
-                  <Icon name="settings" />
+                  <Icon name="sliders" />
                 </button>
                 <button type="button" title="Remove" aria-label="Remove" onClick={() => removeWidget(instance.id)}>
-                  <Icon name="close" />
+                  <Icon name="remove" />
                 </button>
               </span>
             ) : null}

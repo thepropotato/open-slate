@@ -4,7 +4,7 @@ import type { Section } from '../types'
 export const behaviorSection: Section = {
   id: 'behavior',
   label: 'Behaviour',
-  icon: 'sliders',
+  icon: 'toggle',
   groups: [
     {
       id: 'you',

@@ -5,7 +5,7 @@ import type { Section } from '../types'
 export const tilesSection: Section = {
   id: 'tiles',
   label: 'Tiles',
-  icon: 'layers',
+  icon: 'layout',
   groups: [
     {
       id: 'general',

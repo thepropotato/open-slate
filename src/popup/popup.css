@@ -41,22 +41,6 @@ body {
   font-size: 12px;
 }
 
-.pop__gear {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  color: var(--fg-muted);
-  font-size: 14px;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.pop__gear:hover {
-  background: rgb(var(--surface-tint) / 10%);
-  color: var(--fg);
-}
-
 .pop__section {
   display: flex;
   flex-direction: column;

@@ -48,31 +48,33 @@ export function buildActions(
     run: () => set(path, !current),
   })
 
-  // Switching panes only means something when the page is split into tabs.
-  const paneActions: PaletteAction[] =
+  // Switching panes only means something when the page is split into tabs, and only to the pane
+  // that is not already showing.
+  const allPanes: PaletteAction[] =
     settings.layout.viewMode === 'tabs'
       ? [
     {
           id: 'pane:widgets',
           title: 'Show the widgets pane',
-          icon: 'layers',
+          icon: 'swap',
           keywords: 'dashboard tab pane switch',
           run: () => set('layout.lastPane', 'widgets'),
         },
         {
           id: 'pane:tiles',
           title: 'Show the tiles pane',
-          icon: 'layout',
+          icon: 'swap',
           keywords: 'speed dial shortcuts tab pane switch',
           run: () => set('layout.lastPane', 'tiles'),
         },
       ]
       : []
+  const paneActions = allPanes.filter((action) => action.id !== `pane:${settings.layout.lastPane}`)
 
   const sceneActions: PaletteAction[] = scenes.map((scene) => ({
     id: `scene:${scene.id}`,
     title: `Switch to ${scene.name}`,
-    icon: 'layout',
+    icon: 'scenes',
     keywords: `scene layout ${scene.name}`,
     run: () => update((current) => applySlate(current, scene.code, uid, (type) => getWidget(type) !== undefined)),
   }))
@@ -84,7 +86,7 @@ export function buildActions(
           {
             id: 'arrange:toggle',
             title: 'Arrange the page',
-            icon: 'move' as const,
+            icon: 'arrange' as const,
             keywords: 'arrange layout widgets tiles move reorder edit customize',
             shortcut: 'E',
             common: true,
@@ -123,7 +125,7 @@ export function buildActions(
     {
       id: 'add:widget',
       title: 'Add a widget',
-      icon: 'layers',
+      icon: 'addWidget',
       keywords: 'new clock weather notes tasks',
       common: true,
       run: () => triggerAdd('widget'),
@@ -131,7 +133,7 @@ export function buildActions(
     {
       id: 'add:folder',
       title: 'Add a folder',
-      icon: 'folder',
+      icon: 'addFolder',
       keywords: 'new group tiles',
       run: () => triggerAdd('folder'),
     },
@@ -170,11 +172,11 @@ export function buildActions(
       keywords: 'view mode scroll tabs layout',
       run: () => set('layout.viewMode', settings.layout.viewMode === 'tabs' ? 'scroll' : 'tabs'),
     },
-    toggle('tiles.enabled', settings.tiles.enabled, 'the tiles', 'layers'),
+    toggle('tiles.enabled', settings.tiles.enabled, 'the tiles', 'layout'),
     toggle('search.enabled', settings.search.enabled, 'the search box', 'search'),
-    toggle('widgets.enabled', settings.widgets.enabled, 'the widgets', 'layout'),
+    toggle('widgets.enabled', settings.widgets.enabled, 'the widgets', 'layers'),
     toggle('appearance.zenMode', settings.appearance.zenMode, 'zen mode', 'hide', ['Turn off', 'Turn on']),
-    toggle('appearance.animations', settings.appearance.animations, 'animations', 'magic', ['Turn off', 'Turn on']),
+    toggle('appearance.animations', settings.appearance.animations, 'animations', 'motion', ['Turn off', 'Turn on']),
     {
       id: 'wallpaper:next',
       title: 'Next palette',

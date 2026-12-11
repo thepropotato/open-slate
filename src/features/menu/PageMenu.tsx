@@ -3,9 +3,8 @@ import type { MenuItem } from './ContextMenu'
 
 /**
  * The page's own right-click actions - add, arrange, wallpaper, find, customise - built once by
- * the new tab and appended by every band, so a right-click on a tile or a widget offers the same
- * page actions as one on empty space, instead of a shorter menu that depends on where you clicked.
- * Outside the new tab (the settings preview) there are none.
+ * the new tab, for a right-click on empty space in any band. Outside the new tab (the settings
+ * preview) there are none.
  */
 export type PageMenuItems = (options?: { pageId?: string }) => MenuItem[]
 
@@ -15,9 +14,10 @@ export const PageMenuProvider = PageMenuContext.Provider
 
 export const usePageMenu = (): PageMenuItems => useContext(PageMenuContext)
 
-/** An item's own actions, then the page's, with a rule between when there are both. */
-export function withPageItems(own: MenuItem[], page: MenuItem[]): MenuItem[] {
-  if (own.length === 0 || page.length === 0) return [...own, ...page]
-  const [first, ...rest] = page
-  return [...own, { ...first!, separatorBefore: true }, ...rest]
+/**
+ * A tile's or a widget's own actions when one was clicked, the page's otherwise. Mixing the two put
+ * Customise beside Configure and Edit, page-wide actions in a menu about one thing.
+ */
+export function scopedItems(own: MenuItem[], page: MenuItem[]): MenuItem[] {
+  return own.length > 0 ? own : page
 }

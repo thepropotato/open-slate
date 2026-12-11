@@ -136,7 +136,7 @@ export function Dock({
         {onPalette ? <Tool icon="search" label={`Find anything (${MOD} K)`} onClick={onPalette} /> : null}
         <Tool icon="add" label="Add a tile, folder or widget" onClick={onAdd} />
         <Tool
-          icon={arranging ? 'check' : 'move'}
+          icon={arranging ? 'check' : 'arrange'}
           label={arranging ? 'Done arranging' : 'Arrange the page (E)'}
           hot={arranging}
           onClick={onArrange}
