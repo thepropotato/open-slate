@@ -59,6 +59,12 @@
  * but keeps full width (left: 0, right: 0) and remains mounted so widget column
  * measurements and component state remain intact.
  */
+/* The top margin follows the pane in view (PageShell), so a switch between panes of different
+   heights glides the search bar to its new place rather than jumping. */
+.page[data-view='tabs'] .page__content {
+  transition: margin-top var(--dur) var(--ease);
+}
+
 .page__panes {
   position: relative;
   display: flex;

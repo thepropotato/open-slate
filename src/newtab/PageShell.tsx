@@ -45,9 +45,8 @@ export function PageShell({
   const pageRef = useRef<HTMLDivElement>(null)
   const panesRef = useRef<HTMLDivElement>(null)
 
-  // In tabs mode, we anchor the top margin to the tallest pane so that switching
-  // between tabs keeps the search bar and switcher at the exact same position.
-  // The shorter tab's container only takes its own height, eliminating phantom
+  // In tabs mode, the top margin is set from the pane in view, so it sits where the vertical
+  // position asks. The shorter tab's container only takes its own height, eliminating phantom
   // scrollbars and dead vertical space.
   useLayoutEffect(() => {
     const page = pageRef.current
@@ -62,20 +61,18 @@ export function PageShell({
     }
 
     const updateAlignment = () => {
-      let maxPaneHeight = 0
-      if (panesEl) {
-        const paneEls = panesEl.querySelectorAll<HTMLElement>('.pane')
-        paneEls.forEach((el) => {
-          const isInactive = el.getAttribute('aria-hidden') === 'true'
-          const h = isInactive ? el.scrollHeight : el.getBoundingClientRect().height
-          if (h > maxPaneHeight) maxPaneHeight = h
-        })
-      }
+      const activePane = panesEl?.querySelector<HTMLElement>('.pane:not([aria-hidden="true"])')
+      const activePaneHeight = activePane ? activePane.getBoundingClientRect().height : 0
 
       const offsetTop = panesEl ? panesEl.offsetTop : 0
       const paddingBottom = layout.paddingY
-      const tallerTotal = offsetTop + maxPaneHeight + paddingBottom
       const viewportH = page.clientHeight || window.innerHeight
+      // The pane in view is the one placed. Anchoring to the taller one, so switching never moved
+      // the search bar, put a short tiles pane wherever a tall widgets pane would sit, which is the
+      // top once it outgrows the window: narrowing the content threw the tiles up there. The
+      // margin glides instead (App.css), so a switch between panes of different heights is a move,
+      // not a jump.
+      const tallerTotal = offsetTop + activePaneHeight + paddingBottom
 
       if (layout.align === 'center') {
         const topMargin = Math.max(0, (viewportH - tallerTotal) / 2)

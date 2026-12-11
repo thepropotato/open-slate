@@ -6,6 +6,7 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type DragOverEvent,
 } from '@dnd-kit/core'
 import { restrictToParentElement } from '@dnd-kit/modifiers'
 import {
@@ -14,7 +15,9 @@ import {
   rectSortingStrategy,
   sortableKeyboardCoordinates,
   useSortable,
+  type SortingStrategy,
 } from '@dnd-kit/sortable'
+import { useState } from 'react'
 import { CSS } from '@dnd-kit/utilities'
 import type { Tile as TileModel, Tiles as TilesSettings } from '@/core/settings/schema'
 import { Tile } from './Tile'
@@ -47,16 +50,26 @@ export function SortableTiles({
 
   const ids = items.map((tile) => tile.id)
 
+  // While a tile is over a folder, nothing shifts to make room. Otherwise the folder slid out
+  // from under the pointer as it was reached, still lit as the target, and letting go where it now
+  // showed reordered the tile instead of filing it.
+  const [overFolder, setOverFolder] = useState(false)
+  const intoFolder = (activeId: string, overId: string | undefined) =>
+    items.find((tile) => tile.id === overId)?.kind === 'folder' &&
+    items.find((tile) => tile.id === activeId)?.kind !== 'folder'
+  const onDragOver = ({ active, over }: DragOverEvent) =>
+    setOverFolder(Boolean(onMoveToFolder) && intoFolder(String(active.id), over ? String(over.id) : undefined))
+  const strategy: SortingStrategy = (args) => (overFolder ? null : rectSortingStrategy(args))
+
   const onDragEnd = ({ active, over }: DragEndEvent) => {
+    setOverFolder(false)
     if (!over || active.id === over.id) return
     const activeId = String(active.id)
     const overId = String(over.id)
 
     // Dropping onto a folder files the tile away. Folders do not nest, so a
     // folder dropped on a folder still just reorders.
-    const target = items.find((tile) => tile.id === overId)
-    const dragged = items.find((tile) => tile.id === activeId)
-    if (onMoveToFolder && target?.kind === 'folder' && dragged?.kind !== 'folder') {
+    if (onMoveToFolder && intoFolder(activeId, overId)) {
       onMoveToFolder(activeId, overId)
       return
     }
@@ -72,9 +85,11 @@ export function SortableTiles({
       sensors={sensors}
       collisionDetection={closestCenter}
       modifiers={[restrictToParentElement]}
+      onDragOver={onDragOver}
       onDragEnd={onDragEnd}
+      onDragCancel={() => setOverFolder(false)}
     >
-      <SortableContext items={ids} strategy={rectSortingStrategy}>
+      <SortableContext items={ids} strategy={strategy}>
         {items.map((tile, index) => (
           <SortableTile
             key={tile.id}
@@ -84,6 +99,7 @@ export function SortableTiles({
             showHint={showHint}
             childUrls={childUrlsFor?.(tile.id)}
             onOpenFolder={onOpenFolder}
+            filing={overFolder}
           />
         ))}
       </SortableContext>
@@ -98,6 +114,7 @@ function SortableTile({
   showHint,
   childUrls,
   onOpenFolder,
+  filing,
 }: {
   tile: TileModel
   index: number
@@ -105,6 +122,8 @@ function SortableTile({
   showHint: boolean
   childUrls?: string[]
   onOpenFolder?: (id: string) => void
+  /** A tile is being held over a folder. */
+  filing: boolean
 }) {
   const { setNodeRef, transform, transition, isDragging, isOver, attributes, listeners } =
     useSortable({ id: tile.id })
@@ -121,7 +140,10 @@ function SortableTile({
         ref: setNodeRef,
         handleProps: { ...attributes, ...listeners },
         style: {
-          transform: CSS.Transform.toString(transform),
+          // The held tile shrinks over a folder, so the folder's highlight shows around it.
+          transform: CSS.Transform.toString(
+            transform && isDragging && filing ? { ...transform, scaleX: 0.6, scaleY: 0.6 } : transform,
+          ),
           transition: transition ?? undefined,
           opacity: isDragging ? 0.85 : undefined,
         },

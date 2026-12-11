@@ -28,6 +28,12 @@ so it is written for the people who use the extension rather than for the diff.
 
 ### Fixed
 
+- With widgets and tiles on two tabs, the tab in view sits where Vertical position puts it. A tall
+  widgets tab used to drag a short tiles tab to the top of the page, which narrowing the content
+  width could set off. Switching between tabs of different heights now glides instead.
+- Dragging a tile onto a folder files it. The folder used to slide away as the tile reached it,
+  so letting go where it showed reordered the tile instead. Now the tiles hold still over a
+  folder, and the tile you are holding shrinks into it.
 - The "+1 more" on a small Claude or ChatGPT tile opens AI limits, where every reading is shown.
   It did nothing before.
 - Stats and AI limits open in the middle of the screen, sized to what each one shows, so AI
