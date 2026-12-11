@@ -59,26 +59,32 @@
   font-size: var(--text-xs);
 }
 
+/* As in Stats: the rows share columns, so the bars sit beside the names and start together. */
 .screentime__sites {
   display: grid;
-  gap: 6px;
+  grid-template-columns: 16px fit-content(11rem) minmax(32px, 1fr) auto;
+  gap: 8px 10px;
   margin-top: auto;
 }
 
 .screentime__sites li {
-  position: relative;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 5px;
   font-size: var(--text-sm);
 }
 
-.screentime__sites img {
+/* Set here as well as in Stats, whose stylesheet loads only with its panel. */
+.screentime__sites .site-icon {
+  flex: none;
   width: 16px;
   height: 16px;
   border-radius: 4px;
+}
+
+.screentime__sites .site-image--sharp {
+  border-radius: 22%;
 }
 
 .screentime__host {
@@ -92,12 +98,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+.screentime__track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(var(--surface-tint, 255 255 255) / 10%);
+  overflow: hidden;
+}
+
 .screentime__bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  border-radius: 0 4px 4px 0;
+  display: block;
+  height: 100%;
+  min-width: 5px;
+  border-radius: inherit;
   background: var(--accent);
-  opacity: 0.8;
+  opacity: 0.85;
 }

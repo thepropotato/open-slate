@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { Icon } from '@/core/icons'
-import { faviconUrl } from '@/core/platform/browser'
 import { openPanel } from '@/core/events'
 import { dayKey, daySeconds, daysBack, emptyDay, formatDuration, totals } from '@/core/stats/store'
 import { enableStats, useStats } from '@/core/stats/useStats'
 import { registerWidget } from '@/core/widgets/registry'
+import { SiteIcon } from '@/newtab/views/SiteIcon'
 import type { WidgetProps } from '@/core/widgets/types'
 import './screentime.css'
 
@@ -48,10 +48,12 @@ function ScreenTimeWidget({ sizeName }: WidgetProps<ScreenTimeConfig>) {
         <ul className="screentime__sites">
           {sites.map((site) => (
             <li key={site.host}>
-              <img src={faviconUrl(`https://${site.host}/`, 32)} alt="" />
+              <SiteIcon host={site.host} size={16} />
               <span className="screentime__host">{site.host}</span>
+              <span className="screentime__track" aria-hidden="true">
+                <span className="screentime__bar" style={{ width: `${(site.seconds / max) * 100}%` }} />
+              </span>
               <span className="screentime__time">{formatDuration(site.seconds)}</span>
-              <span className="screentime__bar" style={{ width: `${(site.seconds / max) * 100}%` }} />
             </li>
           ))}
         </ul>

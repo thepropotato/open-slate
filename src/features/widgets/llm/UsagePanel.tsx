@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Icon } from '@/core/icons'
+import { openPanel } from '@/core/events'
 import { BrandMark } from './BrandMark'
 import type { WidgetSizeName } from '@/core/widgets/types'
 import {
@@ -389,7 +390,11 @@ function Foot({
     <div className="usage__foot">
       <span className="usage__reset">{left}</span>
       {/* A short tile says what it withheld rather than looking complete. */}
-      {more > 0 ? <span className="usage__more">+{more} more</span> : null}
+      {more > 0 ? (
+        <button type="button" className="usage__more" title="Show all limits" onClick={() => openPanel('ai')}>
+          +{more} more
+        </button>
+      ) : null}
       <span className="usage__stamp">{stamp}</span>
     </div>
   )

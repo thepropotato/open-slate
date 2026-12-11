@@ -9,8 +9,9 @@ so it is written for the people who use the extension rather than for the diff.
 
 ### Changed
 
-- In Stats, each top site's bar now sits beside its name, all starting at the same point, rather
-  than as a thin line under the row.
+- In Stats and the Screen time widget, each site's bar now sits beside its name, all starting at
+  the same point, rather than as a thin line under the row. The widget shows sites' own logos, as
+  Stats does, instead of grey globes.
 - The command palette opens in the middle of the screen like every other window, and keeps one
   height while you type, so the list changes without the box moving.
 - The toolbar popup shows its shortcut as clear, separate keys, and the name field is ready when it
@@ -18,6 +19,8 @@ so it is written for the people who use the extension rather than for the diff.
 
 ### Fixed
 
+- The "+1 more" on a small Claude or ChatGPT tile opens AI limits, where every reading is shown.
+  It did nothing before.
 - Stats and AI limits open in the middle of the screen, sized to what each one shows, so AI
   limits no longer sits in a tall panel that is mostly empty.
 

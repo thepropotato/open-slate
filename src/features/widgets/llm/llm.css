@@ -327,6 +327,8 @@
 
 .usage__more {
   flex: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   padding: 1px 5px;
   border-radius: var(--radius-pill);
   background: rgb(var(--surface-tint) / 0.1);
@@ -334,6 +336,12 @@
   font-weight: 600;
   color: var(--fg-subtle);
   white-space: nowrap;
+}
+
+/* Opens AI limits, where every meter fits. */
+.usage__more:hover {
+  background: rgb(var(--surface-tint) / 0.18);
+  color: var(--fg);
 }
 
 .usage[data-size='small'] .usage__more {
