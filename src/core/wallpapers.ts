@@ -16,6 +16,18 @@ export const WALLPAPER_PRESETS = [
   { id: 'pines', label: 'Pines' },
   { id: 'orbit', label: 'Orbit' },
   { id: 'contours', label: 'Contours' },
+  { id: 'haze', label: 'Haze' },
+  { id: 'nebula', label: 'Nebula' },
+  { id: 'neon', label: 'Neon' },
+  { id: 'bauhaus', label: 'Bauhaus' },
+  { id: 'waves', label: 'Waves' },
+  { id: 'terrazzo', label: 'Terrazzo' },
+  { id: 'reef', label: 'Reef' },
+  { id: 'rain', label: 'Rain' },
+  { id: 'fronds', label: 'Fronds' },
+  { id: 'alpine', label: 'Alpine' },
+  { id: 'fields', label: 'Fields' },
+  { id: 'graphite', label: 'Graphite' },
 ] as const
 
 const PREFIX = 'preset:'
