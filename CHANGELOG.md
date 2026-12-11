@@ -5,6 +5,18 @@ Notable changes to Open Slate, newest first. Versions follow
 GitHub release, the website and the store listing's "What's new" all read from,
 so it is written for the people who use the extension rather than for the diff.
 
+## [2.0.1]
+
+### Changed
+
+- In Stats, each top site's bar now sits beside its name, all starting at the same point, rather
+  than as a thin line under the row.
+
+### Fixed
+
+- Stats and AI limits open in the middle of the screen, sized to what each one shows, so AI
+  limits no longer sits in a tall panel that is mostly empty.
+
 ## [2.0.0]
 
 ### Added

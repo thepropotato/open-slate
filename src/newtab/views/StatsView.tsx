@@ -183,9 +183,11 @@ function SiteList({ sites }: { sites: ReturnType<typeof totals> }) {
           <a href={`https://${site.host}/`} className="site-list__row">
             <SiteIcon host={site.host} size={18} />
             <span className="site-list__host">{site.host}</span>
+            <span className="site-list__track" aria-hidden="true">
+              <span className="site-list__bar" style={{ width: `${(site.seconds / max) * 100}%` }} />
+            </span>
             <span className="site-list__time">{formatDuration(site.seconds)}</span>
             <span className="site-list__visits">{site.visits} {site.visits === 1 ? 'visit' : 'visits'}</span>
-            <span className="site-list__bar" style={{ width: `${(site.seconds / max) * 100}%` }} />
           </a>
         </li>
       ))}

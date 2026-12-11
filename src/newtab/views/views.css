@@ -277,20 +277,27 @@
   font-weight: 650;
 }
 
+/* The rows share one set of columns, so the names take the width of the longest and every bar
+   starts at the same place. A subgrid row's padding comes out of its outer columns, so those two
+   carry the row's 10px on top of what they hold. */
 .site-list {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 28px fit-content(15rem) minmax(48px, 1fr) auto 74px;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+
+.site-list > li {
+  display: contents;
 }
 
 .site-list__row {
-  position: relative;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto 72px;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 10px;
   padding: 7px 10px;
   border-radius: var(--radius-sm);
-  overflow: hidden;
   font-size: var(--text-sm);
 }
 
@@ -322,15 +329,20 @@
   text-align: right;
 }
 
-/* The bar runs under the row, so the numbers stay in text colours on a calm ground. */
+.site-list__track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--surface-tint, 255 255 255) / 7%);
+  overflow: hidden;
+}
+
 .site-list__bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  border-radius: 0 4px 4px 0;
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: inherit;
   background: var(--accent);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .stats-empty {
@@ -485,9 +497,8 @@
   inset: 0;
   z-index: var(--z-modal);
   display: grid;
-  justify-items: center;
-  align-items: start;
-  padding: max(32px, 6vh) 32px 32px;
+  place-items: center;
+  padding: 32px;
   background: rgb(0 0 0 / 45%);
   backdrop-filter: blur(6px);
   animation: vpanel-fade var(--dur) var(--ease) both;
@@ -497,8 +508,7 @@
   display: flex;
   flex-direction: column;
   width: min(1120px, 100%);
-  /* As tall as the tab needs, up to the screen. Pinned to the top rather than centred, so switching
-     to a shorter tab moves only the bottom edge and never the tabs themselves. */
+  /* As tall as the tab needs, up to the screen: a fixed height left AI limits mostly empty. */
   max-height: 100%;
   border-radius: var(--radius-lg);
   /* Opaque: the page's own tiles showing through made the numbers hard to read. */
