@@ -92,7 +92,7 @@ function DockRow({ items, pinned, onAllSites, onChooseSites }: DockProps & { ite
           ? [{ id: 'edit', label: tile.kind === 'folder' ? 'Rename' : 'Edit', icon: 'edit' as const, onSelect: () => setEditing(tile.id) }]
           : []),
         ...(pinned && tile
-          ? [{ id: 'unpin', label: 'Remove from dock', icon: 'pin' as const, onSelect: () => update((current) => toggleDockPin(current, tile.id)) }]
+          ? [{ id: 'unpin', label: 'Remove from dock', icon: 'unpin' as const, onSelect: () => update((current) => toggleDockPin(current, tile.id)) }]
           : []),
         choose,
       ]

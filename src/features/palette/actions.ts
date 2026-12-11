@@ -157,7 +157,7 @@ export function buildActions(
     {
       id: 'radius:boxy',
       title: settings.appearance.radius === 0 ? 'Round the corners' : 'Square the corners',
-      icon: 'shape',
+      icon: settings.appearance.radius === 0 ? 'shape' : 'squareCorners',
       keywords: 'radius rounded boxy shape corners',
       run: () => set('appearance.radius', settings.appearance.radius === 0 ? 16 : 0),
     },
@@ -175,7 +175,7 @@ export function buildActions(
     toggle('tiles.enabled', settings.tiles.enabled, 'the tiles', 'layout'),
     toggle('search.enabled', settings.search.enabled, 'the search box', 'search'),
     toggle('widgets.enabled', settings.widgets.enabled, 'the widgets', 'layers'),
-    toggle('appearance.zenMode', settings.appearance.zenMode, 'zen mode', 'hide', ['Turn off', 'Turn on']),
+    toggle('appearance.zenMode', settings.appearance.zenMode, 'zen mode', settings.appearance.zenMode ? 'show' : 'hide', ['Turn off', 'Turn on']),
     toggle('appearance.animations', settings.appearance.animations, 'animations', 'motion', ['Turn off', 'Turn on']),
     {
       id: 'wallpaper:next',

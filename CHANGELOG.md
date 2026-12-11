@@ -20,7 +20,8 @@ so it is written for the people who use the extension rather than for the diff.
   such as Add, Arrange and Customise, are on a right-click in empty space.
 - No two buttons share an icon. Arrange is an open hand, so it no longer looks like Add beside it,
   and a widget's Configure uses sliders instead of the Customise cog. Removing a widget while
-  arranging shows the same bin as everywhere else.
+  arranging shows the same bin as everywhere else. Actions that undo each other look different
+  too: Remove from dock has a crossed-out pin, and turning zen mode off an open eye.
 - The dock's buttons sit evenly inside it, with corners that follow the dock's own.
 - The tab is called New Tab, as Chrome's own is, so it no longer looks like a website you opened.
 - The toolbar popup loses the cog in its header, which did the same as Customise below it.

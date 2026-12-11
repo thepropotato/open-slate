@@ -162,7 +162,7 @@ export function TileGrid() {
                   {
                     id: 'dock',
                     label: isDocked(settings, tile.id) ? 'Remove from dock' : 'Add to dock',
-                    icon: 'pin' as const,
+                    icon: isDocked(settings, tile.id) ? ('unpin' as const) : ('pin' as const),
                     onSelect: () => update((current) => toggleDockPin(current, tile.id)),
                   },
                 ]
