@@ -47,8 +47,8 @@ widget puts today's total on the page.
 
 TILES THAT LOOK LIKE THE SITES THEY OPEN
 Logos for 233 sites come bundled, drawn in the brand's own colour. Every other
-site gets its favicon rendered large on a plate tinted by sampling that favicon,
-so the grid stays coherent even for sites nobody has a logo for. Drag to
+site gets the large icon it publishes for phones, or its favicon where it has
+none, on a plate tinted by sampling that icon, so the grid stays coherent even for sites nobody has a logo for. Drag to
 reorder, drop onto a folder to file it away, split tiles across named pages, or
 open by position with Alt+1 to Alt+9.
 
@@ -111,8 +111,9 @@ shared.
 
 IT ASKS FOR NOTHING
 No analytics, no telemetry, no crash reporting, no identifiers. No content
-scripts - the extension runs on its own page and nowhere else, so it cannot read
-the sites you visit. It installs with eight permissions, none of which
+scripts - the extension runs on its own page and does not read the sites you
+visit. The one exception is the Claude and ChatGPT widgets, which, once you add
+one and allow that site, read your own usage figures from it and nothing else. It installs with eight permissions, none of which
 can read the content of a page you visit (the toolbar button's activeTab only
 sees the current page's address and title when you click it); tabs, history, bookmarks, downloads, sessions and
 access to any site are requested the moment you add the widget that needs one,

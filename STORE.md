@@ -7,15 +7,20 @@ justifications, so this is the material that has to be ready before uploading.
 
 Replace the browser's new tab page with a customisable speed dial and dashboard:
 a grid of user-chosen site tiles (optionally in folders and across pages), a
-search box, and widgets showing the user's own browser data (recently closed tabs,
-open tabs, bookmarks, history, downloads, most-visited sites) alongside a clock,
-calendar, weather, notes, tasks, a timer, feeds, crypto prices, and the user's
-own usage figures from AI services they are already signed in to. A toolbar
-button adds the page the user is on as a tile, so the speed dial can be filled
-without opening the new tab first.
+dock, a search box, and widgets showing the user's own browser data (recently
+closed tabs, open tabs, bookmarks, history, downloads, most-visited sites)
+alongside a clock, calendar, weather, notes, tasks, a timer, feeds, crypto
+prices, Spotify, and the user's own usage figures from AI services they are
+signed in to. An optional Stats view, off until turned on, shows time spent per
+site, kept on the device. A toolbar button adds the current page as a tile.
 
-Everything the extension does serves that one page. It has no content scripts, no
-remote code, and no analytics.
+Everything the extension does serves that one page. It declares no content
+scripts, uses no remote code and collects no analytics. The only script it runs
+elsewhere is one read of the user's own usage figures on claude.ai or
+chatgpt.com, after the user adds that widget and grants that site.
+
+The two paragraphs above are pasted into the dashboard's single-purpose field,
+which allows 1,000 characters; keep them under that.
 
 ## Permissions, and why each is needed
 
