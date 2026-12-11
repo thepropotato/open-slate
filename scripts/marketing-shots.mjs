@@ -589,6 +589,34 @@ const seedSpotifyAuth = async (page) => {
   })
 }
 
+/**
+ * Twelve weeks of invented time online, for Stats. A fixed pattern rather than random numbers,
+ * so reruns draw the same picture: busier weekdays, quieter weekends, the odd day away.
+ */
+const STATS_SITES = ['github.com', 'figma.com', 'claude.ai', 'linear.app', 'youtube.com', 'mail.google.com', 'news.ycombinator.com', 'notion.so']
+
+const seedStats = async (page) => {
+  await page.evaluate(async ({ now, sites }) => {
+    const values = { 'stats:enabled': true }
+    for (let back = 0; back < 84; back += 1) {
+      const date = new Date(now)
+      date.setDate(date.getDate() - back)
+      const weekday = (date.getDay() + 6) % 7
+      if ((back * 7) % 17 === 3 || (weekday > 4 && back % 4 === 0)) continue
+      const weight = (weekday > 4 ? 0.35 : 1) * (0.6 + ((back * 37) % 10) / 20) * (back === 0 ? 0.45 : 1)
+      const seconds = {}
+      const visits = {}
+      sites.forEach((host, i) => {
+        seconds[host] = Math.round((5400 / (i + 1.4)) * weight * (0.7 + ((back + i * 3) % 5) / 8))
+        visits[host] = 2 + ((back + i * 5) % 9)
+      })
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+      values[`stats:day:${key}`] = { seconds, visits }
+    }
+    await chrome.storage.local.set(values)
+  }, { now: shotNow(), sites: STATS_SITES })
+}
+
 const LIVE = {
   origins: [WEATHER_ORIGIN, CRYPTO_ORIGIN, DEMO_ORIGIN, CLAUDE_ORIGIN, CHATGPT_ORIGIN],
   permissions: ['tabs', 'bookmarks', 'history', 'downloads', 'sessions', 'scripting'],
@@ -898,6 +926,31 @@ const scenes = [
       background: onWallpaper({ dim: 0.5, blur: 8 }),
       widgets: canvas(USAGE, { columns: 7, margin: 12 }),
       layout: { order: ['widgets'], viewMode: 'tabs', maxWidth: 1180, paddingY: 0, gap: 12, align: 'center' },
+    },
+  },
+
+  {
+    // Stats over the page: where the time went, with twelve weeks behind it. Website only.
+    name: 'stats',
+    fit: false,
+    site: 'stats',
+    scheme: 'dark',
+    // Granted outright: Stats shows its Turn on card until `tabs` and `idle` are held.
+    permissions: ['tabs', 'idle'],
+    seedStats: true,
+    settings: {
+      appearance: { mode: 'dark', accentSource: 'wallpaper', surface: 'glass', surfaceOpacity: 0.32, surfaceBlur: 26, radius: 20, shadow: 'soft' },
+      background: onWallpaper(),
+      tiles: { items: TILES, labelVisibility: 'never', plateStyle: 'brand', aspect: 16 / 9, width: 190, gap: 18, showAddButton: false },
+      layout: { order: ['search', 'tiles'], align: 'center' },
+      widgets: { enabled: false },
+    },
+    async act(page) {
+      await page.getByRole('button', { name: 'Stats', exact: true }).first().click()
+      await page.waitForTimeout(1200)
+      // The panel is taller than the frame; the twelve weeks are worth more than the heading.
+      await page.locator('.stats-card--wide').evaluate((el) => el.scrollIntoView({ block: 'end' }))
+      await page.waitForTimeout(400)
     },
   },
 
@@ -1216,6 +1269,12 @@ for (const scene of scenes) {
     if (scene.seedBrowserData) await seedBookmarks(page)
     if (scene.seedMedia) await seedMedia(page)
     if (scene.seedUsage) await seedUsage(page)
+    if (scene.seedStats) {
+      // Read once on mount, so the page is reloaded to pick the days up.
+      await seedStats(page)
+      await page.reload()
+      await page.waitForTimeout(1200)
+    }
     if (scene.stubSpotify) {
       // Written before the widget mounts, then reloaded: the phase is resolved
       // once on mount, so seeding after it would leave the Connect prompt.

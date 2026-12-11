@@ -44,11 +44,12 @@ rendered large on a plate tinted by sampling that favicon. You can also paste an
 image URL or upload your own. Drag to reorder in Arrange mode, `Alt+1`–`9` to open
 by position, arrow keys to move between tiles.
 
-**Wallpaper.** Eleven built-in wallpapers, or solid, gradient, image, video or slideshow, with dim, blur,
+**Wallpaper.** 23 built-in wallpapers, or solid, gradient, image, video or slideshow, with dim, blur,
 brightness, saturation, zoom, vignette and a slow-drift option. Video pauses when
 the tab is hidden. Slideshow position lives in storage and advances on a
 background alarm, so every open tab agrees and rotation continues with no tab
-open. The accent colour can be sampled from whatever is on screen.
+open. The accent colour can be sampled from whatever is on screen. Surfaces come in five
+styles - Glass, Liquid, Solid, Outline and None - for the whole page or any single widget.
 
 **Widgets.** A grid of square cells, locked by default, with five standard sizes
 - small, medium, large, wide and extra large - that widgets snap to the way
@@ -86,12 +87,21 @@ them.
 settings commands, with a web search as the fallback. Empty, it offers what you
 opened last and the most useful actions; typing groups results into sections.
 
-**Controls.** One labelled bar at the bottom of the page - Add, Arrange, Customise -
-that fades when you stop moving. Add is a single sheet for a tile, a folder or a
-widget. The toolbar popup (`Alt+Shift+S`, or `Cmd+Shift+S` on a Mac) adds the page you are on and holds quick
-actions.
+**Dock.** One bar along the foot of the page: your sites first, then Stats, AI
+limits, Find anything, Add, Arrange and Customise. Sites grow as the pointer passes
+over them, and are either the ones you pin (right-click a tile, Add to dock) or
+your most used from Stats, kept up to date. Add is a single sheet for a tile, a
+folder or a widget. The toolbar popup (`Alt+Shift+S`, or `Cmd+Shift+S` on a Mac)
+adds the page you are on and holds quick actions.
 
-**First run.** A fresh install opens a welcome (pick a look, optionally start with your most visited sites), a four-step tour on the real page, and a checklist that ticks itself. Progress is kept on the device, apart from settings, and "Take the tour" in the palette replays it.
+**Stats.** Off until you turn it on. Then it counts time on each site while its
+tab is in front and you are at the keyboard, and shows today, this week and this
+month, this week against the last, your top sites, and twelve weeks of days with
+your busiest day, average active day and streak. Only the site's name and the
+seconds are kept, in `chrome.storage.local`, for 90 days. AI limits sit beside it
+in the same panel, with Claude and ChatGPT at full size.
+
+**First run.** A fresh install sets itself up from the sites you visit most: they become your tiles and dock, and they choose the widgets - your Claude or ChatGPT limits if you use them, a focus timer if you build things, plus screen time, tasks and notes. The welcome card says what it chose and why, and offers to restore a slate it finds in Chrome sync instead. A four-step tour on the real page and a checklist that ticks itself follow; "Take the tour" in the palette replays it.
 
 **Settings.** Every preference is declared once, as a schema field plus a spec
 entry, and the UI renders itself from that. It opens as a panel beside the page,

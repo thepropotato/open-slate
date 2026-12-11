@@ -92,6 +92,8 @@ const CLAIMS = [
   { file: 'marketing/LISTING.md', fact: 'permissions', near: 'installs with' },
   { file: 'README.md', fact: 'builtInWallpapers', near: ' built-in wallpapers' },
   { file: 'marketing/site/index.html', fact: 'builtInWallpapers', near: ' built in' },
+  { file: 'marketing/site/index.html', fact: 'builtInWallpapers', near: '</b> wallpapers<' },
+  { file: 'marketing/site/index.html', fact: 'builtInWallpapers', near: ' built-in wallpapers\\.' },
   { file: 'marketing/site/index.html', fact: 'permissions', near: 'installs with' },
   { file: 'marketing/site/index.html', fact: 'version', near: '"softwareVersion": "' },
 ]

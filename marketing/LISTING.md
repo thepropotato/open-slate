@@ -24,8 +24,26 @@ A blank tab is a blank page. Sketch on it. A speed dial and dashboard for the ne
 A blank tab is a blank page. Sketch on it.
 
 You open a new tab dozens of times a day and never chose what's on it. Open
-Slate replaces it with a speed dial and dashboard - tiles, widgets and a
+Slate replaces it with a speed dial and dashboard - tiles, widgets, a dock and a
 wallpaper engine, with close to everything about the look under your control.
+
+It sets itself up from the sites you visit most: they become your tiles and your
+dock, and they choose a few widgets to start with. The welcome card says what it
+chose and why, and all of it can be changed.
+
+NEW IN VERSION 2
+A dock along the foot of the page with your sites and every tool one click away.
+Stats, a private record of where your time online goes. Twelve more built-in
+wallpapers. A Liquid glass surface. Sharper site icons. And sync on by default, so
+a reinstall or a new computer gets everything back.
+
+SEE WHERE YOUR HOURS GO
+Stats shows how long you spend on each site today, this week and this month, how
+this week compares with the last, your busiest sites, and twelve weeks of days
+with your streak and busiest day. Time counts only while a site's tab is in front
+and you are at the keyboard. It is off until you turn it on, and then keeps only
+each site's name and the seconds, on your device, for 90 days. A Screen time
+widget puts today's total on the page.
 
 TILES THAT LOOK LIKE THE SITES THEY OPEN
 Logos for 233 sites come bundled, drawn in the brand's own colour. Every other
@@ -50,7 +68,8 @@ The Claude and ChatGPT widgets show what those services already show you - what
 you have spent, what is left, and when it resets - on the page you open in every
 new tab. They read the account you are already signed in to, so there is no API
 key and no second login, and a widget too small for every meter shows the one
-closest to its limit. Nothing is read until you add the widget and grant access
+closest to its limit. The readings refresh themselves, and the dock opens both at
+full size beside Stats. Nothing is read until you add the widget and grant access
 to that one site, and the readings stay on your device.
 
 WHAT IS PLAYING, AND THE BUTTONS TO CHANGE IT
@@ -77,10 +96,11 @@ box sends nothing anywhere as you type.
 
 MAKE IT YOURS
 Eight palettes, automatic light and dark, a corner radius from fully round to
-fully square, four surface styles, three densities, and an accent that can be
-sampled from your wallpaper. Wallpaper can be a solid colour, a gradient, an
-image, a video or a slideshow, with dim, blur, brightness, saturation, zoom,
-vignette and a slow-drift option.
+fully square, five surface styles including Liquid glass, three densities, and an
+accent that can be sampled from your wallpaper. Pick from 23 built-in wallpapers -
+hills, sea, cities, space, pattern and pure colour - or use a solid colour, a
+gradient, an image, a video or a slideshow, with dim, blur, brightness,
+saturation, zoom, vignette and a slow-drift option.
 
 Every preference is searchable and applies live across every open tab. Export
 your whole configuration to a file, or share a theme code that carries the look
@@ -96,7 +116,8 @@ the sites you visit. It installs with eight permissions, none of which
 can read the content of a page you visit (the toolbar button's activeTab only
 sees the current page's address and title when you click it); tabs, history, bookmarks, downloads, sessions and
 access to any site are requested the moment you add the widget that needs one,
-and declining leaves the rest working.
+Stats asks for tabs and idle when you turn it on, and declining leaves the rest
+working.
 
 Settings and tiles are stored locally. Wallpapers live in IndexedDB and are
 never uploaded. Tiles, widgets and settings sync through your Chrome profile
@@ -130,7 +151,7 @@ The store allows five. In order, from `screenshots/`:
 | 5 | `make-it-yours.png` | The same grid, four settings apart |
 
 `npm run marketing:shots` writes several more scenes to `marketing/site/img/`
-than the store takes - the settings page, the widget gallery, the ten clock
+than the store takes - Stats, the settings page, the widget gallery, the ten clock
 faces, the two AI usage widgets at three sizes each, folders and pages, the four
 tile plate styles, the light dashboard, and two more settings sections. Those
 carry the website; the five above are the store's.

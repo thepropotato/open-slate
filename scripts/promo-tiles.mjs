@@ -35,6 +35,13 @@ const frame = (img, style = '') => `
     <img src="${img}" style="width:100%;display:block;border-radius:8px 3px 7px 4px">
   </div>`
 
+const news = (font) => `
+  <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:${font * 0.7}px;padding:${font * 0.4}px ${font}px ${font * 0.4}px ${font * 0.4}px;
+              font-size:${font}px;line-height:1.2;color:${C.ink};background:${C.card};border:2px solid ${C.ink};border-radius:999px;box-shadow:3px 3px 0 ${C.dot}">
+    <b style="font-size:${font * 0.78}px;letter-spacing:.1em;text-transform:uppercase;padding:${font * 0.35}px ${font * 0.6}px;border-radius:999px;background:${C.mark}">New</b>
+    Version 2: a dock, Stats and 12 more wallpapers
+  </div>`
+
 const page = (w, h, body) => `<!doctype html>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +58,7 @@ const page = (w, h, body) => `<!doctype html>
 </style>
 ${body}`
 
-const lede = 'A speed dial and dashboard for Chrome. Free, open source and no account needed.'
+const lede = 'A speed dial and dashboard for Chrome, with a private record of your screen time. Free, open source and no account needed.'
 
 const tiles = [
   {
@@ -73,7 +80,7 @@ const tiles = [
     body: `<div style="padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between;width:100%">
       ${brand(34, 22)}
       ${headline(35, 'max-width:13ch')}
-      <div style="font:500 22px 'Caveat',cursive;color:${C.accent}">Free and open source</div>
+      <div style="font:500 22px 'Caveat',cursive;color:${C.accent}">Now with a dock and screen time</div>
     </div>`,
   },
   {
@@ -81,10 +88,11 @@ const tiles = [
     w: 1400,
     h: 560,
     body: `<div style="display:flex;align-items:center;width:100%;gap:56px;padding-left:84px">
-      <div style="display:flex;flex-direction:column;gap:24px;flex:none;width:560px">
+      <div style="display:flex;flex-direction:column;gap:18px;flex:none;width:580px">
         ${brand(46, 30)}
-        ${headline(62)}
-        <div style="font-size:19px;line-height:1.55;max-width:42ch">${lede}</div>
+        ${news(15)}
+        ${headline(58, 'max-width:15ch')}
+        <div style="font-size:19px;line-height:1.55;max-width:46ch">${lede}</div>
         <div style="font:500 24px 'Caveat',cursive;color:${C.accent}">No analytics. Permissions only when a widget needs one.</div>
       </div>
       <div style="flex:1;align-self:stretch;position:relative;overflow:hidden">

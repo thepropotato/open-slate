@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Slate: sketch on your new tab</title>
-<meta name="description" content="A Chrome extension that replaces the new tab page with a speed dial and dashboard: tiles, 19 widgets including Claude and Spotify, and a wallpaper engine. No analytics.">
+<meta name="description" content="A Chrome extension that replaces the new tab page with a speed dial and dashboard: tiles, 19 widgets including Claude and Spotify, a private record of your screen time, and 23 built-in wallpapers. No analytics.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://openslate.byvenu.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://openslate.byvenu.com/">
 <meta property="og:title" content="Open Slate: sketch on your new tab">
-<meta property="og:description" content="A speed dial and dashboard for the new tab. Tiles, widgets and a wallpaper engine, with close to everything about the look under your control.">
+<meta property="og:description" content="A speed dial and dashboard for the new tab. Tiles, widgets, a dock, screen time and a wallpaper engine, with close to everything about the look under your control.">
 <meta property="og:image" content="https://openslate.byvenu.com/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Open Slate: sketch on your new tab">
-<meta name="twitter:description" content="A speed dial and dashboard for the new tab. Tiles, widgets and a wallpaper engine, with close to everything about the look under your control.">
+<meta name="twitter:description" content="A speed dial and dashboard for the new tab. Tiles, widgets, a dock, screen time and a wallpaper engine, with close to everything about the look under your control.">
 <meta name="twitter:image" content="https://openslate.byvenu.com/img/og.png">
 
 <script type="application/ld+json">
@@ -32,7 +32,7 @@
       "@id": "https://openslate.byvenu.com/#app",
       "name": "Open Slate",
       "alternateName": "OpenSlate",
-      "description": "A Chrome extension that replaces the new tab page with a speed dial and dashboard: tiles, 19 widgets including Claude and Spotify, and a wallpaper engine. No analytics.",
+      "description": "A Chrome extension that replaces the new tab page with a speed dial and dashboard: tiles, 19 widgets including Claude and Spotify, a private record of your screen time, and 23 built-in wallpapers. No analytics.",
       "url": "https://openslate.byvenu.com/",
       "image": "https://openslate.byvenu.com/img/og.png",
       "applicationCategory": "BrowserApplication",
@@ -94,6 +94,12 @@
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></symbol>
   <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-dock" viewBox="0 0 24 24"><rect x="2" y="13" width="20" height="8" rx="4"/><rect x="5.5" y="15.5" width="3" height="3" rx="1"/><rect x="10.5" y="15.5" width="3" height="3" rx="1"/><rect x="15.5" y="15.5" width="3" height="3" rx="1"/><path d="M5 8h14"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M13 7l4 4M18 3v3M16.5 4.5h3M6 3v2M5 4h2M20 13v2M19 14h2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 002.5 2.5"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
   <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
 </svg>
 
@@ -102,6 +108,7 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#top"><img class="logo" src="favicon.svg" alt="" width="28" height="28">Open Slate</a>
       <div class="nav-links">
+        <a href="#new">What's new</a>
         <a href="#features">Features</a>
         <a href="/slates">Slates</a>
         <a href="/privacy">Privacy</a>
@@ -116,6 +123,7 @@
 <div class="wrap">
   <header class="hero">
     <div class="hero-head">
+      <a class="news" href="#new" data-rise style="--i:0"><b>New</b>Version 2: a dock, Stats and 12 more wallpapers<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="hand" data-rise style="--i:0">Your new tab, rebuilt</p>
       <h1 data-rise style="--i:1">A blank tab is a <span class="hl">blank page.</span> Sketch on it.</h1>
       <p class="lede" data-rise style="--i:2">A speed dial and dashboard for Chrome. Free, open source and no account needed.</p>
@@ -148,10 +156,139 @@
       <span><b>10</b> clock faces</span>
       <span><b>8</b> palettes</span>
       <span><b>6</b> wallpaper kinds</span>
+      <span><b>23</b> wallpapers</span>
       <span><b>0</b> trackers</span>
     </div>
   </header>
 </div>
+
+<section id="new">
+  <div class="wrap">
+    <div class="sechead" data-reveal>
+      <div class="eyebrow">New in 2.0</div>
+      <h2>Now it knows where the day went.</h2>
+      <p>
+        Version 2 puts everything one click away in a dock, keeps a private record
+        of your time online, sets itself up from the sites you already use, and
+        brings the built-in wallpapers to 23.
+      </p>
+    </div>
+
+    <div class="spot" data-reveal>
+      <div class="frame"><img src="img/stats@2x.png" width="2560" height="1600" loading="lazy"
+           alt="The Stats panel: time online for each of the last seven days as bars, the top sites today with their logos and minutes, and twelve weeks of days shaded by time online, under days online, the busiest day, the average active day and the current streak."></div>
+      <div class="copy">
+        <div class="eyebrow"><svg class="ico"><use href="#i-chart"/></svg>Stats</div>
+        <h3>See where your hours go, without sending them anywhere.</h3>
+        <p>Time on each site today, this week and this month, counted only while its tab is in front and you are at the keyboard. It is off until you turn it on.</p>
+        <ul class="dots">
+          <li>This week against last, and your busiest sites with their logos</li>
+          <li>Twelve weeks at a glance, with your streak and busiest day</li>
+          <li>A Screen time widget for the page itself</li>
+          <li>Only the site's name and the seconds, kept on this device for 90 days</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-reveal>
+        <svg class="ico"><use href="#i-dock"/></svg>
+        <h3>A dock for everything</h3>
+        <p>Your sites and the tools - Stats, AI limits, Find anything, Add, Arrange, Customise - in one bar along the foot of the page, each a click away.</p>
+      </article>
+      <article class="card" data-reveal style="--i:1">
+        <svg class="ico"><use href="#i-wand"/></svg>
+        <h3>Sets itself up</h3>
+        <p>A fresh install builds your tiles and dock from the sites you visit most, picks widgets to match, and says what it chose and why.</p>
+      </article>
+      <article class="card" data-reveal style="--i:2">
+        <svg class="ico"><use href="#i-gauge"/></svg>
+        <h3>AI limits, always current</h3>
+        <p>Claude and ChatGPT at full size beside Stats. The readings refresh themselves, so you know what is left before you start.</p>
+      </article>
+      <article class="card" data-reveal>
+        <svg class="ico"><use href="#i-drop"/></svg>
+        <h3>Liquid glass</h3>
+        <p>A clearer pane than Glass, with light caught along its edges. Use it everywhere, or on a single widget.</p>
+      </article>
+      <article class="card" data-reveal style="--i:1">
+        <svg class="ico"><use href="#i-sync"/></svg>
+        <h3>Back after a reinstall</h3>
+        <p>Tiles, widgets, notes and settings sync through your own Chrome profile, so a new computer picks up where you left off.</p>
+      </article>
+      <article class="card" data-reveal style="--i:2">
+        <svg class="ico"><use href="#i-grid"/></svg>
+        <h3>Sharp site icons</h3>
+        <p>Tiles use the large icon each site publishes for phones instead of a stretched favicon, so every tile looks crisp.</p>
+      </article>
+    </div>
+
+    <div class="wallreel" data-reveal>
+      <div class="wallreel-head">
+        <h3>23 wallpapers, from quiet to loud.</h3>
+        <p>Hills, sea, cities, space, pattern, pure colour, and one that keeps out of the way. Each sets the accent colour as it applies. Or bring your own image, video or slideshow.</p>
+      </div>
+      <div class="reel">
+        <ul class="reel-track">
+          <li><img src="img/wallpapers/haze-thumb.jpg" width="480" height="300" loading="lazy" alt="Haze wallpaper"><span>Haze</span></li>
+          <li><img src="img/wallpapers/nebula-thumb.jpg" width="480" height="300" loading="lazy" alt="Nebula wallpaper"><span>Nebula</span></li>
+          <li><img src="img/wallpapers/neon-thumb.jpg" width="480" height="300" loading="lazy" alt="Neon wallpaper"><span>Neon</span></li>
+          <li><img src="img/wallpapers/bauhaus-thumb.jpg" width="480" height="300" loading="lazy" alt="Bauhaus wallpaper"><span>Bauhaus</span></li>
+          <li><img src="img/wallpapers/waves-thumb.jpg" width="480" height="300" loading="lazy" alt="Waves wallpaper"><span>Waves</span></li>
+          <li><img src="img/wallpapers/terrazzo-thumb.jpg" width="480" height="300" loading="lazy" alt="Terrazzo wallpaper"><span>Terrazzo</span></li>
+          <li><img src="img/wallpapers/reef-thumb.jpg" width="480" height="300" loading="lazy" alt="Reef wallpaper"><span>Reef</span></li>
+          <li><img src="img/wallpapers/rain-thumb.jpg" width="480" height="300" loading="lazy" alt="Rain wallpaper"><span>Rain</span></li>
+          <li><img src="img/wallpapers/fronds-thumb.jpg" width="480" height="300" loading="lazy" alt="Fronds wallpaper"><span>Fronds</span></li>
+          <li><img src="img/wallpapers/alpine-thumb.jpg" width="480" height="300" loading="lazy" alt="Alpine wallpaper"><span>Alpine</span></li>
+          <li><img src="img/wallpapers/fields-thumb.jpg" width="480" height="300" loading="lazy" alt="Fields wallpaper"><span>Fields</span></li>
+          <li><img src="img/wallpapers/graphite-thumb.jpg" width="480" height="300" loading="lazy" alt="Graphite wallpaper"><span>Graphite</span></li>
+        </ul>
+        <ul class="reel-track" aria-hidden="true">
+          <li><img src="img/wallpapers/haze-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Haze</span></li>
+          <li><img src="img/wallpapers/nebula-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Nebula</span></li>
+          <li><img src="img/wallpapers/neon-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Neon</span></li>
+          <li><img src="img/wallpapers/bauhaus-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Bauhaus</span></li>
+          <li><img src="img/wallpapers/waves-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Waves</span></li>
+          <li><img src="img/wallpapers/terrazzo-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Terrazzo</span></li>
+          <li><img src="img/wallpapers/reef-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Reef</span></li>
+          <li><img src="img/wallpapers/rain-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Rain</span></li>
+          <li><img src="img/wallpapers/fronds-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Fronds</span></li>
+          <li><img src="img/wallpapers/alpine-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Alpine</span></li>
+          <li><img src="img/wallpapers/fields-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Fields</span></li>
+          <li><img src="img/wallpapers/graphite-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Graphite</span></li>
+        </ul>
+      </div>
+      <div class="reel reverse">
+        <ul class="reel-track">
+          <li><img src="img/wallpapers/dawn-thumb.jpg" width="480" height="300" loading="lazy" alt="Dawn wallpaper"><span>Dawn</span></li>
+          <li><img src="img/wallpapers/dusk-thumb.jpg" width="480" height="300" loading="lazy" alt="Dusk wallpaper"><span>Dusk</span></li>
+          <li><img src="img/wallpapers/night-thumb.jpg" width="480" height="300" loading="lazy" alt="Night wallpaper"><span>Night</span></li>
+          <li><img src="img/wallpapers/mist-thumb.jpg" width="480" height="300" loading="lazy" alt="Mist wallpaper"><span>Mist</span></li>
+          <li><img src="img/wallpapers/aurora-thumb.jpg" width="480" height="300" loading="lazy" alt="Aurora wallpaper"><span>Aurora</span></li>
+          <li><img src="img/wallpapers/tide-thumb.jpg" width="480" height="300" loading="lazy" alt="Tide wallpaper"><span>Tide</span></li>
+          <li><img src="img/wallpapers/skyline-thumb.jpg" width="480" height="300" loading="lazy" alt="Skyline wallpaper"><span>Skyline</span></li>
+          <li><img src="img/wallpapers/dunes-thumb.jpg" width="480" height="300" loading="lazy" alt="Dunes wallpaper"><span>Dunes</span></li>
+          <li><img src="img/wallpapers/pines-thumb.jpg" width="480" height="300" loading="lazy" alt="Pines wallpaper"><span>Pines</span></li>
+          <li><img src="img/wallpapers/orbit-thumb.jpg" width="480" height="300" loading="lazy" alt="Orbit wallpaper"><span>Orbit</span></li>
+          <li><img src="img/wallpapers/contours-thumb.jpg" width="480" height="300" loading="lazy" alt="Contours wallpaper"><span>Contours</span></li>
+        </ul>
+        <ul class="reel-track" aria-hidden="true">
+          <li><img src="img/wallpapers/dawn-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Dawn</span></li>
+          <li><img src="img/wallpapers/dusk-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Dusk</span></li>
+          <li><img src="img/wallpapers/night-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Night</span></li>
+          <li><img src="img/wallpapers/mist-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Mist</span></li>
+          <li><img src="img/wallpapers/aurora-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Aurora</span></li>
+          <li><img src="img/wallpapers/tide-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Tide</span></li>
+          <li><img src="img/wallpapers/skyline-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Skyline</span></li>
+          <li><img src="img/wallpapers/dunes-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Dunes</span></li>
+          <li><img src="img/wallpapers/pines-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Pines</span></li>
+          <li><img src="img/wallpapers/orbit-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Orbit</span></li>
+          <li><img src="img/wallpapers/contours-thumb.jpg" width="480" height="300" loading="lazy" alt=""><span>Contours</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
@@ -189,12 +326,13 @@
 
       <div class="panels">
         <div class="tab-panel">
-          <p>Each tile uses the site's own logo and colour. Sites without a bundled logo get their favicon, enlarged on a plate tinted to match, so the grid stays consistent.</p>
+          <p>Each tile uses the site's own logo and colour. Sites without a bundled logo get the large icon they publish for phones, on a plate tinted to match, so the grid stays sharp and consistent.</p>
           <ul class="dots">
             <li>Plates, or round icons with the title underneath</li>
             <li>Folders, and named pages for the rest</li>
             <li><kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>Alt</kbd>+<kbd>9</kbd> opens a tile by position</li>
-            <li>Add the page you are on from the toolbar button</li>
+            <li>Add the page you are on from the toolbar, or with <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> on a Mac</li>
+            <li>Pin your favourites to the dock</li>
             <li>Paste an image URL or upload your own</li>
           </ul>
         </div>
@@ -208,6 +346,7 @@
             <li>Tasks with priorities, due dates and filters</li>
             <li>Pomodoro, countdown and stopwatch in one timer</li>
             <li>Claude and ChatGPT usage, and Spotify controls</li>
+            <li>Screen time, from Stats</li>
           </ul>
         </div>
         <div class="tab-panel" hidden>
@@ -220,9 +359,9 @@
           </ul>
         </div>
         <div class="tab-panel" hidden>
-          <p>Eight palettes, automatic light and dark, a corner radius from fully round to fully square, four surface styles, and an accent sampled from your wallpaper.</p>
+          <p>Eight palettes, automatic light and dark, a corner radius from fully round to fully square, five surface styles including Liquid, and an accent sampled from your wallpaper.</p>
           <ul class="dots">
-            <li>Wallpaper as a colour, gradient, image, video or slideshow, with eleven built in</li>
+            <li>Wallpaper as a colour, gradient, image, video or slideshow, with 23 built in</li>
             <li>Dim, blur, brightness, zoom and vignette</li>
             <li>Every setting is searchable</li>
             <li>Changes apply live in every open tab</li>
@@ -249,6 +388,7 @@
             <li>Tasks, timer, RSS feeds, crypto prices</li>
             <li>Claude and ChatGPT usage, Spotify</li>
             <li>Recently closed, most visited, open tabs, bookmarks, history, downloads</li>
+            <li>Screen time</li>
           </ul>
         </div>
       </details>
@@ -279,14 +419,14 @@
       <details class="panel" data-reveal>
         <summary><svg class="ico"><use href="#i-pulse"/></svg><span class="t">Usage and Spotify</span></summary>
         <div class="body">
-          <p>The Claude and ChatGPT widgets read the account you are already signed in to. There is no API key and no second login, and a small tile shows the meter closest to its limit.</p>
+          <p>The Claude and ChatGPT widgets read the account you are already signed in to. There is no API key and no second login, and a small tile shows the meter closest to its limit. They refresh themselves whenever a reading is more than two minutes old.</p>
           <p>The Spotify widget controls whichever device is playing. Spotify grants playback access per registered app, so the widget walks you through making your own. It takes about two minutes, once, and the access is yours to revoke.</p>
         </div>
       </details>
       <details class="panel" data-reveal style="--i:1">
         <summary><svg class="ico"><use href="#i-image"/></svg><span class="t">Wallpapers</span></summary>
         <div class="body">
-          <p>A wallpaper can be a colour, a gradient, an image, a video or a slideshow that changes on a timer or on every new tab. The library lives in IndexedDB on your machine and nothing is uploaded.</p>
+          <p>Pick one of the built-in wallpapers, or use a colour, a gradient, an image, a video or a slideshow that changes on a timer or on every new tab. The library lives in IndexedDB on your machine and nothing is uploaded.</p>
         </div>
       </details>
       <details class="panel" data-reveal>
@@ -296,7 +436,7 @@
             <li>Export your whole configuration, or import it elsewhere</li>
             <li>Theme codes carry the look, slate codes carry the layout</li>
             <li>Neither carries your tiles, notes, tasks or addresses</li>
-            <li>Starter layouts, and sync across devices</li>
+            <li>Starter layouts, and sync across devices, on by default</li>
           </ul>
           <a class="link" href="/slates">Browse community slates &rarr;</a>
         </div>
@@ -335,11 +475,11 @@
         </details>
         <details>
           <summary><span class="t">Permissions on use</span></summary>
-          <p class="answer">It installs with eight permissions, none of which can read the contents of another site. The toolbar button uses activeTab, which sees only the current page's address and title, and only when you click it. Tabs, history, bookmarks, downloads, sessions and scripting are requested the moment you add the widget that needs one, and declining leaves the rest working.</p>
+          <p class="answer">It installs with eight permissions, none of which can read the contents of another site. The toolbar button uses activeTab, which sees only the current page's address and title, and only when you click it. Tabs, history, bookmarks, downloads, sessions and scripting are requested the moment you add the widget that needs one, Stats asks for tabs and idle when you turn it on, and declining leaves the rest working.</p>
         </details>
         <details>
           <summary><span class="t">Your data stays put</span></summary>
-          <p class="answer">Settings and tiles live in local storage, and wallpapers in IndexedDB. Nothing is uploaded to us. Tiles and settings sync through your own Chrome profile, which you can turn off.</p>
+          <p class="answer">Settings and tiles live in local storage, and wallpapers in IndexedDB. Stats keeps each site's name and the seconds, never the page or its address, for 90 days on this device. Nothing is uploaded to us. Tiles and settings sync through your own Chrome profile, which you can turn off.</p>
         </details>
         <details>
           <summary><span class="t">No location prompt</span></summary>
@@ -421,7 +561,11 @@
     <div class="acc centered" data-reveal style="--i:1">
       <details open>
         <summary><span class="t">What does it look like the moment I install it?</span></summary>
-        <p class="answer">A search box, one clock, and a grid seeded from your most-visited sites, with nothing to configure before it is useful. Everything else is opt-in: you add the widgets you want, and the permissions come with them.</p>
+        <p class="answer">It sets itself up from the sites you visit most. They become your tiles and your dock, and they choose a few widgets to start with: your Claude or ChatGPT limits if you use them, a focus timer if you build things, plus screen time, tasks and notes. The welcome card says what it chose and why, and all of it can be changed. Widgets that need a permission ask for it when you add them.</p>
+      </details>
+      <details>
+        <summary><span class="t">Does Stats send my browsing anywhere?</span></summary>
+        <p class="answer">No. Stats is off until you turn it on, and then it keeps only each site's name and the seconds you spent on it, on this device, for 90 days. It never records the page, its address or what is on it, and turning it off or clearing it is one click.</p>
       </details>
       <details>
         <summary><span class="t">Will it slow my new tab down?</span></summary>
@@ -433,7 +577,7 @@
       </details>
       <details>
         <summary><span class="t">Can I move my setup to another machine?</span></summary>
-        <p class="answer">Export the whole configuration to a file and import it anywhere, or turn on sync per device. Theme codes carry the look and slate codes carry the arrangement of your widgets. Neither carries your tiles, notes, tasks or widget addresses, so you can share a setup without sharing anything personal.</p>
+        <p class="answer">Sync is on by default, so another computer signed in to the same Chrome profile gets your tiles, widgets, notes and settings back. Uploaded wallpapers stay on the device they came from. You can also export the whole configuration to a file and import it anywhere. Theme codes carry the look and slate codes carry the arrangement of your widgets. Neither carries your tiles, notes, tasks or widget addresses, so you can share a setup without sharing anything personal.</p>
       </details>
       <details>
         <summary><span class="t">What happens to my data if I uninstall?</span></summary>

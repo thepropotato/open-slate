@@ -16,7 +16,8 @@ so it is written for the people who use the extension rather than for the diff.
   up to date. Choose under Customise, Layout, Dock.
 - Stats: how long you spend on each site today, this week and this month, how this week
   compares with the last, your busiest sites with their logos, and twelve weeks of days at a
-  glance. It opens over the page from the dock, and is off until you turn it on there. Only
+  glance, with your busiest day, your average on a day you were online and your streak above
+  them. It opens over the page from the dock, and is off until you turn it on there. Only
   the site's name and the time are kept, on your device, for 90 days.
 - A Screen time widget: today's time online and the sites it went to, which opens Stats.
 - A fresh install sets itself up from the sites you visit most: they become your tiles and
@@ -26,6 +27,10 @@ so it is written for the people who use the extension rather than for the diff.
 - AI limits, beside Stats in the same panel, with Claude and ChatGPT at full size.
 - A Liquid surface style, under Customise, Appearance, and for any single widget: a clearer
   pane than Glass, with light caught along its edges.
+- Twelve more built-in wallpapers, in styles the first eleven did not cover: Haze, a soft
+  blur of colour; Nebula; Neon, a sunset over a glowing grid; Bauhaus; Waves, a
+  Japanese wave pattern; Terrazzo; Reef; Rain on a window at night; Fronds; Alpine;
+  Fields; and Graphite, a quiet dark one that keeps out of the way.
 
 ### Changed
 
